@@ -5,7 +5,7 @@ gemaakt met de skill `motion-reel` (strak kader) en lijnen in de stijl van `teke
 
 ```
 npm install
-node scripts/muziek.mjs 33 public/muziek.wav   # muziekje op de lengte van de clip
+node scripts/muziek.mjs 40 public/muziek.wav   # muziekje op de lengte van de clip
 npx remotion studio                             # bekijken
 npx remotion render Promo out/promo.mp4         # renderen
 ```

@@ -185,7 +185,7 @@ const STIJLEN = [
 ];
 
 const Tekening: React.FC = () => {
-  const d = FASE.meta - FASE.tekening;
+  const d = FASE.nalezen - FASE.tekening;
   const scope = useGsap((tl) => {
     tl.from(".kop", { y: 40, opacity: 0, duration: DUUR.std, ease: EASE.in }, 0);
     tl.from(".kaart", { y: 60, opacity: 0, duration: DUUR.std, ease: EASE.in }, 0.2);
@@ -233,6 +233,93 @@ const Tekening: React.FC = () => {
           </div>
         ))}
         <Zin id="z-tekening" tekst={ZINNEN.tekening} top={ZIN_TOP + 20} grootte={ZIN_GROOTTE} nadruk={nadrukStijl} />
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const LEZERS = ["Letterlijke lezer", "Haastige lezer", "Mazenzoeker"];
+const KAART = { x: 60, y: 470, b: 600, h: 430 };
+const FRASE = { x: KAART.x + 44, y: KAART.y + 165 };
+
+const Nalezen: React.FC = () => {
+  const d = FASE.meta - FASE.nalezen;
+  const scope = useGsap((tl) => {
+    tl.from(".kop", { y: 40, opacity: 0, duration: DUUR.std, ease: EASE.in }, 0);
+    tl.from(".mail", { y: 60, opacity: 0, duration: DUUR.std, ease: EASE.in }, 0.2);
+    tl.from(".lezer", { x: 60, opacity: 0, duration: DUUR.std, ease: EASE.in, stagger: 0.25 }, 0.9);
+    // De letterlijke lezer struikelt over "eind volgende week"
+    tl.to(".lezer-0", { backgroundColor: KLEUR.accent, borderColor: KLEUR.accent, color: KLEUR.opAccent, duration: DUUR.kort }, 2.2);
+    tl.fromTo("#frase-ovaal", { drawSVG: "0%" }, { drawSVG: "100%", duration: DUUR.lang, ease: EASE.beweeg }, 2.4);
+    tl.from(".bel", { y: 20, opacity: 0, duration: DUUR.std, ease: EASE.in }, 2.9);
+    // en de schrijver maakt het concreet
+    tl.to([".frase-oud", "#frase-ovaal", ".bel"], { opacity: 0, duration: DUUR.kort, ease: EASE.uit }, 4.5);
+    tl.fromTo(".frase-nieuw", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: DUUR.std, ease: EASE.in }, 4.8);
+    tl.to(".lezer-0", { backgroundColor: KLEUR.vlak, borderColor: KLEUR.lijn, color: KLEUR.tekst, duration: DUUR.std }, 4.8);
+    toonZin(tl, "#z-nalezen", 0.8, d);
+    tl.to(".alles", { opacity: 0, duration: DUUR.kort, ease: EASE.uit }, d - DUUR.kort);
+  });
+  const regel: React.CSSProperties = { position: "absolute", left: 44, fontSize: 38, fontWeight: 600, color: KLEUR.tekst, whiteSpace: "nowrap" };
+  return (
+    <AbsoluteFill ref={scope}>
+      <div className="alles" style={{ position: "absolute", inset: 0, fontFamily: FONT }}>
+        <Kop tag="TEKST" titel="Tekst laten nalezen" />
+        {/* Een mail aan studenten */}
+        <div
+          className="mail"
+          style={{
+            position: "absolute",
+            left: KAART.x,
+            top: KAART.y,
+            width: KAART.b,
+            height: KAART.h,
+            borderRadius: 24,
+            backgroundColor: KLEUR.vlak,
+            border: `3px solid ${KLEUR.lijn}`,
+            boxShadow: "0 12px 40px rgba(0,0,0,0.06)",
+          }}
+        >
+          <div style={{ ...regel, top: 40, color: KLEUR.stil }}>Beste studenten,</div>
+          <div style={{ ...regel, top: 98 }}>Je kan je taak indienen tot</div>
+          <div className="frase-oud" style={{ ...regel, top: 165, fontWeight: 800 }}>eind volgende week.</div>
+          <div className="frase-nieuw" style={{ ...regel, top: 165, fontWeight: 800, color: KLEUR.accent, opacity: 0 }}>
+            vrijdag 12 december, 18 u.
+          </div>
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} style={{ position: "absolute", left: 44, top: 240 + i * 42, width: i === 3 ? 260 : 500, height: 14, borderRadius: 7, backgroundColor: KLEUR.lijn }} />
+          ))}
+        </div>
+        <svg {...svgProps}>
+          <path id="frase-ovaal" d={schetsOvaal(FRASE.x + 192, FRASE.y + 27, 212, 36, 7)} fill="none" stroke={KLEUR.accent} strokeWidth={7} strokeLinecap="round" />
+        </svg>
+        <div className="bel" style={{ position: "absolute", left: KAART.x + 20, top: KAART.y + KAART.h + 14, fontFamily: HAND, fontWeight: 700, fontSize: 60, color: KLEUR.accent, transform: "rotate(-2deg)" }}>
+          welke dag? tot hoe laat?
+        </div>
+        {/* De lezers die meekijken */}
+        {LEZERS.map((naam, i) => (
+          <div
+            key={naam}
+            className={`lezer lezer-${i}`}
+            style={{
+              position: "absolute",
+              left: 690,
+              width: 330,
+              top: 500 + i * 120,
+              padding: "22px 26px",
+              borderRadius: 999,
+              backgroundColor: KLEUR.vlak,
+              border: `3px solid ${KLEUR.lijn}`,
+              color: KLEUR.tekst,
+              fontSize: 32,
+              fontWeight: 700,
+              textAlign: "center",
+              boxSizing: "border-box",
+            }}
+          >
+            {naam}
+          </div>
+        ))}
+        <Zin id="z-nalezen" tekst={ZINNEN.nalezen} top={ZIN_TOP} grootte={ZIN_GROOTTE} nadruk={nadrukStijl} />
       </div>
     </AbsoluteFill>
   );
@@ -315,7 +402,8 @@ export const Reel: React.FC = () => (
     {scene("Haak", FASE.haak, FASE.filmpje, <Haak />)}
     {scene("Filmpje", FASE.filmpje, FASE.vormen, <Filmpje />)}
     {scene("Vormen", FASE.vormen, FASE.tekening, <Vormen />)}
-    {scene("Tekening", FASE.tekening, FASE.meta, <Tekening />)}
+    {scene("Tekening", FASE.tekening, FASE.nalezen, <Tekening />)}
+    {scene("Nalezen", FASE.nalezen, FASE.meta, <Nalezen />)}
     {scene("Meta", FASE.meta, FASE.slot, <Meta />)}
     {scene("Slot", FASE.slot, FASE.eind, <Slot />)}
     <AiLabel />

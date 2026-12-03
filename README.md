@@ -59,6 +59,39 @@ je cursus komt er in dezelfde stijl en kleuren uit. Wil je eerder een mockup, he
 of een flyer met veel opmaak, dan werkt de ingebouwde designer van Claude beter. Claude zegt het je
 als dat zo is.
 
+### Tekst laten nalezen
+
+Laat je mail, opdracht of cursustekst lezen door de ogen van je studenten, voor je hem verstuurt. Jij
+kiest wie leest. Elke lezer let op iets anders:
+
+- **De letterlijke lezer** (autivriendelijk): neemt alles letterlijk en vindt wat dubbelzinnig of
+  vaag is. "Eind volgende week": welke dag, en tot hoe laat?
+- **De taalzwakke lezer**: leest moeizaam of heeft Nederlands als tweede taal, en struikelt over
+  lange zinnen en moeilijke woorden.
+- **De leerkracht Nederlands**: spelling, grammatica, leestekens en een consequente stijl.
+- **De nieuwkomer**: kent het vak of de school nog niet, en vindt het jargon en de stappen die je
+  overslaat.
+- **De haastige lezer**: leest op de gsm enkel de titels en het vet. Weet die na dertig seconden wat
+  er moet gebeuren, en tegen wanneer?
+- **De mazenzoeker**: zoekt wat er niet in staat of op twee manieren kan, de student die je regels
+  later tegen je gebruikt.
+
+Mis je een lezer, beschrijf hem dan zelf: een werkstudent, een ouder, het opleidingshoofd dat je
+voorstel moet goedkeuren. Claude kan hem bewaren, zodat hij de volgende keer meteen in de lijst staat.
+
+Je krijgt een lijstje met per opmerking de plek in je tekst, wat de lezer denkt en een klein voorstel.
+Wat je ermee doet, beslis jij. Claude kan ook een aangepaste versie maken met enkel de opmerkingen die
+jij aanvinkt. Er wordt niets geïnstalleerd.
+
+Zo begin je, bijvoorbeeld:
+
+> Lees deze mail over de herexamens na voor ik hem verstuur. *(en plak de mail erbij)*
+
+> Is deze opdracht duidelijk voor een eerstejaars? *(en sleep het Word-bestand erbij)*
+
+De lezers zijn een hulpmiddel: voor een tekst die er echt toe doet, blijft een echte student de beste
+proeflezer.
+
 ## Installeren
 
 Je hebt nodig:
@@ -87,7 +120,7 @@ op **⋯** → **Controleer op updates**.
 ## Goed om te weten
 
 - Je filmpjes komen in de map **Documenten/Filmpjes**, je tekeningen in **Documenten/Tekeningen**,
-  elk in een eigen mapje.
+  elk in een eigen mapje. Wat je liet nalezen, staat in **Documenten/Nalezen**.
 - Claude vraagt af en toe toestemming om iets op je computer te doen. Dat is normaal: lees de korte
   uitleg die Claude erbij geeft en klik op **Allow**.
 - Werk je op een laptop van je werk waarop je niets mag installeren, dan probeert Claude het zonder

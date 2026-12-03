@@ -5,9 +5,10 @@ export const FASE = {
   filmpje: 4,
   vormen: 10.5,
   tekening: 17,
-  meta: 24.5,
-  slot: 28.5,
-  eind: 33,
+  nalezen: 24.5,
+  meta: 31.5,
+  slot: 35.5,
+  eind: 40,
 };
 
 // De zinnen komen van de webpagina (docs/index.html), hoogstens ingekort.
@@ -17,6 +18,7 @@ export const ZINNEN = {
   filmpje: "Maak van je eigen lesmateriaal een *kort filmpje*.",
   vormen: "Een *kennisclip*, een *reel* of een *interactieve clip*.",
   tekening: "Een schema of een poster. *Jij* kiest hoe het getekend wordt.",
+  nalezen: "Laat je tekst lezen door *de ogen van je studenten*.",
   // Toegevoegd, niet uit de bron: de knipoog dat deze clip zelf met de skills gemaakt is (dat klopt wel).
   meta: "En ja: *dit filmpje* is er ook zo één.",
 };
