@@ -11,6 +11,19 @@ Ideeën voor nieuwe skills, voor collega's zonder IT-achtergrond.
 - **tekst-nalezen** eens uitproberen op een echte tekst (bv. een mail aan studenten) en het rapport
   bijsturen.
 
+## Naar het Tim-merk (kring 2, de werkplaats)
+
+Afgesproken op 3 december 2026: TimsSkills hoort bij de werkplaats en krijgt het volledige Tim-merk
+(zie de sectie Tim-merk in CLAUDE.md). Mockups: het canvas "Tim-merk: familie van sites" op claude.ai.
+
+- **De pagina's ombouwen** (`docs/index.html`, `docs/installeren.html`, `docs/style.css`): Tim-strip
+  bovenaan, Tim-voet onderaan, de gedeelde laag van `timdams.com/merk/v1/` inladen. Het rode accent
+  (`#c4402f`) gaat eruit. Het middenstuk mag zacht blijven (afgeronde tegels), voor collega's zonder
+  IT-achtergrond. De fristi-knop wordt de gedeelde `tim-fristi`.
+- **De promoclip hermaken in de nieuwe stijl** (`promo/`, daarna `docs/video/`): kleuren en letters
+  van het Tim-merk, pixel-Tim op het einde. Zelfde werkwijze als in CLAUDE.md onder "De promoclip
+  bijwerken".
+
 ## Een cursuswebsite maken: `online-cursus-bouwen`
 
 > **Volgende keer hier verder.** Het ontwerp hieronder is besproken (3 december 2026). Nog open:

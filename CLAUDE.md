@@ -72,6 +72,17 @@ die die collega niet kan beantwoorden, en elk venster dat niet aangekondigd is, 
   `npx remotion render Promo out/promo.mp4` en zet een verkleinde versie (720x1280) met poster in
   `docs/video/`. Pas de duur in het `aria-label` van de video aan.
 
+## Tim-merk
+
+Tims sites vallen in vier kringen: het huis (timdams.com), de werkplaats (TimsTools, TimsSkills, de
+cursus schrijven met AI), de uitgaven (Zie Scherp, Cyberboswachters) en AP. Deze repo zit in de
+**werkplaats**: Tim-strip bovenaan, Tim-voet onderaan, Tim-blauw `#0055AA`, oranje `#FF8A00`, navy
+`#0B1F3A`, IBM Plex Sans en Mono. **Geen AP-rood**: rood betekent AP, en dit is geen AP-project. Het
+middenstuk van de pagina's mag zacht blijven voor collega's zonder IT-achtergrond. De gedeelde laag
+staat op `https://timdams.com/merk/v1/` (bron: repo timdams-com, `docs/merk.md`); de regels staan in
+de skill `tim-merk` (plugin timdams-skills). De huidige rode `docs/style.css` en de promoclip zijn nog
+van voor het merk; het ombouwen staat in TODO.md.
+
 ## Wat hier niet in hoort
 
 Deze repo is **publiek**. Niets uit interne documenten van AP (huisstijlgids, nota's, namen van
