@@ -78,7 +78,8 @@ De motoren zijn geschreven voor één vaste auteur en zijn letterlijke kopieën.
 - **Bestaan hier niet** en sla je over: een AI-stem (ElevenLabs), `cluster-it-reel` en andere
   huisstijlskills, de skills `schrijfstijl`, `excalidraw-figuur` en `ap-huisstijl`, de Kennisclip
   Generator en de bestanden in `server/`. Waar een motor daarnaar verwijst, volstaat wat in de motor
-  zelf staat.
+  zelf staat. Wil de gebruiker een losse tekening of een schema in plaats van een filmpje, gebruik dan
+  de skill `tekening-maken`.
 - **`remotion-best-practices`**: gebruik die skill als ze geïnstalleerd is, anders de documentatie op
   remotion.dev. Installeer ze niet zelf.
 - **AI-label en slotkaart** staan er enkel in als de gebruiker daarvoor koos. Zei die nee, haal ze dan

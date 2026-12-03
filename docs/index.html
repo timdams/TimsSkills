@@ -72,6 +72,10 @@
     border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0;
   }
   .card.soon { border-style: dashed; background: transparent; }
+  .stijlen { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 8px 0 12px; }
+  .stijlen figure { margin: 0; }
+  .stijlen img.shot { margin: 0 0 6px; }
+  .stijlen figcaption { font-size: .92rem; color: var(--muted); }
   ol.install { counter-reset: s; list-style: none; padding: 0; margin: 0; }
   ol.install > li {
     counter-increment: s; position: relative; padding: 0 0 22px 52px;
@@ -155,6 +159,36 @@
       <strong>Documenten/Filmpjes</strong>.</p>
   </article>
 
+  <article class="card" id="tekening-maken">
+    <div class="tag">Beeld</div>
+    <h3>Tekening maken</h3>
+    <p>Een schema, een stappenplan in beeld, een overzichtsplaat of een poster, voor je slides, je
+      cursus of Canvas. Je vertrekt van een stuk tekst, een slide, of gewoon een foto van wat je op
+      papier of op het bord gekrabbeld hebt.</p>
+    <p>Jij kiest hoe het getekend wordt. Hieronder telkens dezelfde tekening:</p>
+    <div class="stijlen">
+      <figure><img class="shot" src="img/tekening-schets.png" width="1200" height="560" loading="lazy"
+        alt="Schema in schetsstijl: bibberende lijnen, handschrift, vlakken met streepjes ingekleurd.">
+        <figcaption><strong>Schets</strong>: losjes, alsof het op het whiteboard staat.</figcaption></figure>
+      <figure><img class="shot" src="img/tekening-potlood.png" width="1200" height="560" loading="lazy"
+        alt="Hetzelfde schema in potloodstijl: dunne lijnen met korrel, gewone letter voor de labels.">
+        <figcaption><strong>Potlood</strong>: netjes met de hand getekend.</figcaption></figure>
+      <figure><img class="shot" src="img/tekening-strak.png" width="1200" height="560" loading="lazy"
+        alt="Hetzelfde schema in strakke stijl: rechte lijnen, afgeronde hoeken, effen kleurvlakken.">
+        <figcaption><strong>Strak</strong>: zoals met een liniaal, met effen kleurvlakken.</figcaption></figure>
+    </div>
+    <p>Daarna stuur je bij in je eigen woorden: wat strakker, dikkere lijnen, minder streepjes, een
+      andere letter. De kleuren kies je ook zelf. Claude doet een paar voorstellen, of je stelt je
+      eigen palet samen op <a href="https://coolors.co">coolors.co</a> (druk op de spatiebalk tot je
+      iets moois ziet en plak het adres in Claude). De kleuren van je eigen slides overnemen kan ook.</p>
+    <p><strong>Zo begin je</strong>, bijvoorbeeld:</p>
+    <blockquote>Maak een schema van de fotosynthese voor mijn slides.</blockquote>
+    <blockquote>Teken dit mooi na. <em>(en sleep een foto van je bordschets erbij)</em></blockquote>
+    <p class="need"><strong>Wat je nodig hebt:</strong> de eerste keer installeert Claude één gratis
+      programma om te tekenen. Je tekeningen komen in de map <strong>Documenten/Tekeningen</strong>,
+      met een korte beschrijving (alt-tekst) die je in PowerPoint of Canvas kan plakken.</p>
+  </article>
+
   <article class="card soon">
     <h3>Binnenkort meer</h3>
     <p>Er komen nog skills bij. Ze verschijnen vanzelf bij jou zodra je
@@ -206,7 +240,7 @@
     <li>Klik op <strong>Kies een map om in te werken</strong> en kies bijvoorbeeld je map <strong>Documenten</strong>.
       Daar komt wat Claude voor je maakt.
       <img class="shot" src="img/kies-map.png" width="322" height="36" alt="De knop Kies een map om in te werken."></li>
-    <li>Typ onderaan wat je wil, bijvoorbeeld "maak een filmpje van ...", en druk op Enter. Claude neemt het over.</li>
+    <li>Typ onderaan wat je wil, bijvoorbeeld "maak een filmpje van ..." of "teken een schema van ...", en druk op Enter. Claude neemt het over.</li>
   </ol>
 
   <h3 id="updates" style="margin-top:28px">Updates binnenhalen</h3>

@@ -30,13 +30,37 @@ Zo begin je, bijvoorbeeld:
 
 > Ik wil een reel voor Instagram over onze opendeurdag, met deze drie weetjes: ...
 
+### Tekening maken
+
+Een schema, een stappenplan in beeld, een overzichtsplaat of een poster, voor je slides, je cursus of
+Canvas. Je vertrekt van een stuk tekst, een slide, of gewoon een foto van wat je op papier of op het
+bord gekrabbeld hebt.
+
+Jij kiest hoe het getekend wordt:
+
+- **Schets**: losjes, alsof het op het whiteboard staat.
+- **Potlood**: netjes met de hand getekend, met een gewone letter voor de labels.
+- **Strak**: zoals met een liniaal, met effen kleurvlakken.
+
+Daarna kan je bijsturen in je eigen woorden: wat strakker, dikkere lijnen, minder streepjes, een
+andere letter. De kleuren kies je ook zelf. Claude doet een paar voorstellen, of je stelt je eigen
+palet samen op [coolors.co](https://coolors.co). De kleuren van je eigen slides overnemen kan ook.
+Claude legt eerst in een paar zinnen uit wat er op de tekening komt, en tekent pas als jij akkoord
+gaat.
+
+Zo begin je, bijvoorbeeld:
+
+> Maak een schema van de fotosynthese voor mijn slides.
+
+> Teken dit mooi na. *(en sleep een foto van je bordschets erbij)*
+
 ## Installeren
 
 Je hebt nodig:
 
 - de **Claude-desktop-app** (Windows of Mac) met een betalend abonnement;
-- een beetje geduld de eerste keer: Claude installeert dan een paar gratis programma's om filmpjes te
-  maken. Dat gebeurt één keer.
+- een beetje geduld de eerste keer: Claude installeert dan een paar gratis programma's om filmpjes en
+  tekeningen te maken. Dat gebeurt één keer.
 
 Stappen (met schermafbeeldingen op [de webpagina](https://timdams.github.io/TimsSkills/#installeren)):
 
@@ -55,7 +79,8 @@ op **⋯** → **Controleer op updates**.
 
 ## Goed om te weten
 
-- Je filmpjes komen in de map **Documenten/Filmpjes**, elk in een eigen mapje.
+- Je filmpjes komen in de map **Documenten/Filmpjes**, je tekeningen in **Documenten/Tekeningen**,
+  elk in een eigen mapje.
 - Claude vraagt af en toe toestemming om iets op je computer te doen. Dat is normaal: lees de korte
   uitleg die Claude erbij geeft en klik op **Allow**.
 - Werk je op een laptop van je werk waarop je niets mag installeren, dan probeert Claude het zonder

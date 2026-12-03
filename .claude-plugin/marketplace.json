@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "tims-skills",
-      "description": "Filmpjes maken uit je eigen lesmateriaal (kennisclip, promo of reel, interactieve clip), met begeleiding stap voor stap.",
+      "description": "Filmpjes en tekeningen maken uit je eigen lesmateriaal (kennisclip, reel, interactieve clip, schema of poster), met begeleiding stap voor stap.",
       "author": {
         "name": "Tim Dams"
       },

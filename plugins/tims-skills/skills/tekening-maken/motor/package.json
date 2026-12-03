@@ -1,0 +1,10 @@
+{
+  "name": "tekening-maken-motor",
+  "private": true,
+  "description": "De tekenmotor van de skill tekening-maken. Eén keer npm install in deze map.",
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "jsdom": "^29.1.1",
+    "roughjs": "^4.6.6"
+  }
+}
