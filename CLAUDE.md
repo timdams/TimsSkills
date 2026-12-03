@@ -80,8 +80,9 @@ cursus schrijven met AI), de uitgaven (Zie Scherp, Cyberboswachters) en AP. Deze
 `#0B1F3A`, IBM Plex Sans en Mono. **Geen AP-rood**: rood betekent AP, en dit is geen AP-project. Het
 middenstuk van de pagina's mag zacht blijven voor collega's zonder IT-achtergrond. De gedeelde laag
 staat op `https://timdams.com/merk/v1/` (bron: repo timdams-com, `docs/merk.md`); de regels staan in
-de skill `tim-merk` (plugin timdams-skills). De huidige rode `docs/style.css` en de promoclip zijn nog
-van voor het merk; het ombouwen staat in TODO.md.
+de skill `tim-merk` (plugin timdams-skills). De pagina's linken naar die laag (strip, voet en fristi-pil
+komen uit `snippets.html`); `docs/style.css` gebruikt enkel de `--tim-*`-variabelen. De promoclip volgt
+hetzelfde merk via `promo/src/stijl/thema.ts` en eindigt op pixel-Tim (`promo/public/pixel-tim.svg`).
 
 ## Wat hier niet in hoort
 

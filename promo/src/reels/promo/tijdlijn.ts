@@ -8,7 +8,8 @@ export const FASE = {
   nalezen: 24.5,
   meta: 31.5,
   slot: 35.5,
-  eind: 40,
+  pixelTim: 39,
+  eind: 42,
 };
 
 // De zinnen komen van de webpagina (docs/index.html), hoogstens ingekort.

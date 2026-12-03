@@ -1,100 +1,106 @@
+/* TimsSkills in het Tim-merk (kring 2, de werkplaats).
+   Strip, voet, fristi-pil en de variabelen komen uit https://timdams.com/merk/v1/tim-merk.css.
+   Het middenstuk blijft bewust zacht (afgeronde tegels, zachte schaduw) voor collega's zonder
+   IT-achtergrond. Kleuren enkel via --tim-*; geen rood: rood betekent AP. */
 :root {
-  --bg: #faf8f5;
-  --surface: #ffffff;
-  --text: #1f1d1a;
-  --muted: #5f5a52;
-  --line: #e6e1d8;
-  --accent: #c4402f;
-  --accent-soft: #fbeae6;
-  --code-bg: #f2efe9;
-  --radius: 14px;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1a1917;
-    --surface: #242220;
-    --text: #f1ede6;
-    --muted: #b3ab9f;
-    --line: #3a3733;
-    --accent: #ef7a68;
-    --accent-soft: #3a2622;
-    --code-bg: #2e2b28;
-  }
+  --zacht: color-mix(in srgb, var(--tim-link) 10%, var(--tim-paneel));
+  --zacht-sterk: color-mix(in srgb, var(--tim-link) 18%, var(--tim-paneel));
+  --code-bg: color-mix(in srgb, var(--tim-lijn) 55%, var(--tim-paneel));
+  --hoek: 14px;
+  --schaduw-zacht: 0 1px 2px color-mix(in srgb, var(--tim-navy) 10%, transparent),
+                   0 6px 18px color-mix(in srgb, var(--tim-blauw) 8%, transparent);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--tim-papier);
+  color: var(--tim-tekst);
+  font-family: var(--tim-sans);
+  font-size: var(--tim-tekstgrootte);
+  line-height: var(--tim-regelhoogte);
 }
 .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
-a { color: var(--accent); }
-header { padding: 56px 0 32px; position: relative; }
-/* Discrete donatieknop rechtsboven, zoals op TimsTools */
-.fristi-button {
-  position: absolute; top: 16px; right: 0;
-  display: inline-flex; align-items: center; gap: .4rem;
-  padding: .3rem .9rem; font-size: .85rem; white-space: nowrap;
-  color: var(--muted); border: 1px solid var(--line); border-radius: 999px; text-decoration: none;
-  transition: color .2s, border-color .2s;
-}
-.fristi-button:hover { color: var(--text); border-color: var(--muted); }
-header h1 { font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.15; margin: 0 0 12px; }
-header p.lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 24px; max-width: 40em; }
+main.wrap { padding-bottom: 40px; }
+a { color: var(--tim-link); }
+a:hover { color: var(--tim-link-hover); }
+h1, h2, h3 { line-height: 1.2; }
+
+header { padding: 48px 0 32px; }
+header h1 { font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.15; margin: 0 0 12px; letter-spacing: -.01em; }
+header p.lead { font-size: 1.15rem; color: var(--tim-grijs); margin: 0 0 24px; max-width: 40em; }
 header.sub { padding: 32px 0 24px; }
 header.sub h1 { font-size: clamp(1.8rem, 5vw, 2.3rem); }
-.terug { display: inline-block; margin-bottom: 16px; font-weight: 600; text-decoration: none; }
-.byline { font-size: .95rem; color: var(--muted); }
-nav.jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-nav.jump a, .button {
-  display: inline-block; padding: 10px 18px; border-radius: 999px;
-  text-decoration: none; font-weight: 600; border: 2px solid var(--accent);
+.terug {
+  display: inline-block; margin-bottom: 16px; text-decoration: none;
+  font-family: var(--tim-mono); font-weight: 600; font-size: .95rem;
 }
-nav.jump a.primary, .button.primary { background: var(--accent); color: #fff; }
-nav.jump a:not(.primary) { color: var(--accent); }
-section { padding: 32px 0; border-top: 1px solid var(--line); }
+
+/* Knoppen bovenaan: één oranje (tim-knop), de rest zacht */
+nav.jump { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; align-items: center; }
+nav.jump a:not(.tim-knop) {
+  display: inline-block; padding: 9px 18px; border-radius: 999px;
+  font-family: var(--tim-mono); font-weight: 600; font-size: .95rem; text-decoration: none;
+  color: var(--tim-link); border: 2px solid var(--tim-link); background: var(--tim-paneel);
+}
+nav.jump a:not(.tim-knop):hover { background: var(--zacht); }
+
+section { padding: 32px 0; border-top: 1px solid var(--tim-lijn); }
 h2 { font-size: 1.6rem; margin: 0 0 16px; }
-h3 { font-size: 1.25rem; margin: 0 0 8px; }
+h3 { font-size: 1.2rem; margin: 0 0 8px; }
+
 .steps3 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-.step3 { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.step3 {
+  background: var(--tim-paneel); border: 1px solid var(--tim-lijn); border-radius: var(--hoek);
+  padding: 18px; box-shadow: var(--schaduw-zacht);
+}
 .step3 .nr {
   display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
-  background: var(--accent-soft); color: var(--accent); font-weight: 700; margin-bottom: 8px;
+  background: var(--tim-blauw); color: var(--tim-wit); font-family: var(--tim-mono); font-weight: 600;
+  margin-bottom: 8px;
 }
-.step3 p { margin: 0; color: var(--muted); }
+.step3 p { margin: 0; color: var(--tim-grijs); }
 
 /* Tegels met de skills: dicht naast elkaar, open over de hele breedte */
 .tegels { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .card {
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 0; scroll-margin-top: 16px;
+  background: var(--tim-paneel); border: 1px solid var(--tim-lijn); border-radius: var(--hoek);
+  padding: 0; scroll-margin-top: 16px; box-shadow: var(--schaduw-zacht);
+  border-top: 4px solid var(--tim-blauw);
 }
 .card[open] { grid-column: 1 / -1; }
 .card > summary {
-  list-style: none; cursor: pointer; padding: 20px 22px; font-weight: normal;
-  display: flex; flex-direction: column; gap: 4px;
+  list-style: none; cursor: pointer; padding: 18px 22px 20px; font-weight: normal;
+  display: flex; flex-direction: column; gap: 4px; border-radius: 0 0 var(--hoek) var(--hoek);
 }
 .card > summary::-webkit-details-marker { display: none; }
-.card > summary:hover { background: var(--accent-soft); border-radius: var(--radius); }
-.card[open] > summary:hover { border-radius: var(--radius) var(--radius) 0 0; }
-.card > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: var(--radius); }
+.card > summary:hover { background: var(--zacht); }
+.card[open] > summary:hover { border-radius: 0; }
+.card > summary:focus-visible { outline: 3px solid var(--tim-oranje); outline-offset: 2px; }
 .card summary h3 { margin: 0; }
-.card summary .teaser { margin: 0; color: var(--muted); }
-.card summary .meer { margin-top: 8px; font-weight: 600; color: var(--accent); font-size: .95rem; }
+.card summary .teaser { margin: 0; color: var(--tim-grijs); }
+.card summary .meer {
+  margin-top: 8px; font-family: var(--tim-mono); font-weight: 600; color: var(--tim-link); font-size: .9rem;
+}
 .card summary .meer::after { content: "Lees meer ▾"; }
 .card[open] summary .meer::after { content: "Toon minder ▴"; }
 .card .inhoud { padding: 0 22px 22px; }
-.card .tag { font-size: .85rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
+.card .tag {
+  align-self: flex-start; font-family: var(--tim-mono); font-size: .78rem; font-weight: 600;
+  color: var(--tim-link); background: var(--zacht); padding: 2px 10px; border-radius: 999px;
+  text-transform: uppercase; letter-spacing: .06em;
+}
 .card ul { padding-left: 1.2em; }
-.card .need { font-size: .95rem; color: var(--muted); }
-p.soon { margin: 20px 0 0; color: var(--muted); }
+.card .need { font-size: .95rem; color: var(--tim-grijs); }
+p.soon { margin: 20px 0 0; color: var(--tim-grijs); }
 .met-video { display: grid; gap: 24px; grid-template-columns: 260px 1fr; align-items: start; }
 .met-video > div > :first-child { margin-top: 0; }
 figure.promo { margin: 0; }
-figure.promo figcaption { font-size: .9rem; color: var(--muted); margin-top: 6px; }
-video.promo { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); }
+figure.promo figcaption { font-size: .9rem; color: var(--tim-grijs); margin-top: 6px; }
+video.promo {
+  display: block; width: 100%; height: auto; border-radius: 12px;
+  border: 1px solid var(--tim-lijn); background: var(--tim-navy);
+}
 @media (max-width: 620px) {
   .met-video { grid-template-columns: 1fr; }
   figure.promo { max-width: 280px; }
@@ -102,44 +108,52 @@ video.promo { display: block; width: 100%; height: auto; border-radius: 12px; bo
 
 blockquote {
   margin: 12px 0; padding: 12px 16px; background: var(--code-bg);
-  border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0;
+  border-left: 4px solid var(--tim-blauw); border-radius: 0 8px 8px 0;
 }
 .stijlen { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 8px 0 12px; }
 .stijlen figure { margin: 0; }
 .stijlen img.shot { margin: 0 0 6px; }
-.stijlen figcaption { font-size: .92rem; color: var(--muted); }
+.stijlen figcaption { font-size: .92rem; color: var(--tim-grijs); }
+
 ol.install { counter-reset: s; list-style: none; padding: 0; margin: 0; }
-ol.install > li {
-  counter-increment: s; position: relative; padding: 0 0 22px 52px;
-}
+ol.install > li { counter-increment: s; position: relative; padding: 0 0 22px 52px; }
 ol.install > li::before {
   content: counter(s); position: absolute; left: 0; top: -2px; width: 36px; height: 36px;
-  border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700;
-  display: grid; place-items: center;
+  border-radius: 50%; background: var(--tim-blauw); color: var(--tim-wit);
+  font-family: var(--tim-mono); font-weight: 600; display: grid; place-items: center;
 }
 .cmd {
   display: flex; align-items: stretch; gap: 0; margin: 8px 0 0;
-  border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--code-bg);
+  border: 1px solid var(--tim-lijn); border-radius: 10px; overflow: hidden; background: var(--code-bg);
 }
 .cmd code {
-  flex: 1; padding: 12px 14px; font: 15px/1.4 ui-monospace, Consolas, "Cascadia Mono", monospace;
+  flex: 1; padding: 12px 14px; font: 15px/1.4 var(--tim-mono);
   overflow-x: auto; white-space: nowrap;
 }
 .cmd button {
-  border: 0; border-left: 1px solid var(--line); background: var(--surface); color: var(--text);
-  font: inherit; font-size: .9rem; font-weight: 600; padding: 0 16px; cursor: pointer; min-width: 92px;
+  border: 0; border-left: 1px solid var(--tim-lijn); background: var(--tim-paneel); color: var(--tim-tekst);
+  font-family: var(--tim-mono); font-size: .9rem; font-weight: 600; padding: 0 16px; cursor: pointer; min-width: 92px;
 }
-.cmd button:hover { background: var(--accent-soft); }
-.cmd button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-img.shot { display: block; max-width: 100%; height: auto; margin: 10px 0 0; cursor: zoom-in; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
-.download {
-  display: inline-block; margin: 8px 0 0; padding: 10px 18px; border-radius: 10px;
-  background: var(--accent); color: #fff; font-weight: 700; text-decoration: none;
+.cmd button:hover { background: var(--zacht); }
+.cmd button:focus-visible, main a:focus-visible, nav.jump a:focus-visible { outline: 3px solid var(--tim-oranje); outline-offset: 2px; }
+img.shot {
+  display: block; max-width: 100%; height: auto; margin: 10px 0 0; cursor: zoom-in;
+  border: 1px solid var(--tim-lijn); border-radius: 8px; background: var(--tim-wit);
 }
-.download:hover { filter: brightness(1.08); }
-.note { background: var(--accent-soft); border-radius: var(--radius); padding: 16px 20px; }
-details.faq { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; }
+/* Downloadknop: de enige oranje knop op de installatiepagina (tim-knop) */
+.tim-knop.download { margin-top: 10px; }
+.note {
+  background: var(--zacht); border-left: 4px solid var(--tim-blauw);
+  border-radius: 0 var(--hoek) var(--hoek) 0; padding: 16px 20px;
+}
+details.faq {
+  background: var(--tim-paneel); border: 1px solid var(--tim-lijn); border-radius: 10px;
+  padding: 12px 16px; margin-bottom: 10px;
+}
 details.faq > summary { cursor: pointer; font-weight: 600; }
 details.faq p { margin: 10px 0 0; }
 ol.install details.faq { margin: 12px 0 0; }
-footer { padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+
+/* Kleine regel boven de Tim-voet: broncode en licentie */
+.colofon { padding: 20px 0 28px; border-top: 1px solid var(--tim-lijn); color: var(--tim-grijs); font-size: .92rem; }
+.colofon p { margin: 0; }

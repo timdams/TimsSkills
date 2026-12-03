@@ -1,33 +1,37 @@
-import { loadFont as laadInter } from "@remotion/google-fonts/Inter";
-import { loadFont as laadMono } from "@remotion/google-fonts/JetBrainsMono";
-import { loadFont as laadCaveat } from "@remotion/google-fonts/Caveat";
+import { loadFont as laadPlex } from "@remotion/google-fonts/IBMPlexSans";
+import { loadFont as laadMono } from "@remotion/google-fonts/IBMPlexMono";
+import { loadFont as laadPixel } from "@remotion/google-fonts/Silkscreen";
 import { gsap } from "gsap";
 import { CustomEase } from "gsap/CustomEase";
 
 // Het thema: alles wat een huisstijl bepaalt. De motor (src/motor/) leest enkel dit bestand.
-// Een huisstijlskill (bv. cluster-it-reel) vervangt de map src/stijl/ door de zijne; de namen en
-// types hieronder blijven dan dezelfde.
+// Deze promoclip volgt het Tim-merk (kring 2, de werkplaats): Tim-blauw, oranje en navy, IBM Plex,
+// Silkscreen enkel voor het woordmerk TIM DAMS. Geen rood: rood betekent AP.
+// Bron van de waarden: https://timdams.com/merk/v1/tim-merk.css
 
-const inter = laadInter("normal", { weights: ["500", "700", "800", "900"], subsets: ["latin", "latin-ext"] });
-const mono = laadMono("normal", { weights: ["500", "700"], subsets: ["latin", "latin-ext"] });
-const caveat = laadCaveat("normal", { weights: ["600", "700"], subsets: ["latin"] });
+const plex = laadPlex("normal", { weights: ["400", "500", "600", "700"], subsets: ["latin", "latin-ext"] });
+const mono = laadMono("normal", { weights: ["500", "600", "700"], subsets: ["latin", "latin-ext"] });
+const pixel = laadPixel("normal", { weights: ["400", "700"], subsets: ["latin"] });
 
-export const FONT = inter.fontFamily;
+export const FONT = plex.fontFamily;
 export const MONO = mono.fontFamily;
-/** Handschrift voor de handgetekende stukken (de "mix" met de stijl van tekening-maken). */
-export const HAND = caveat.fontFamily;
+/** Enkel voor het woordmerk "TIM DAMS". */
+export const PIXEL = pixel.fontFamily;
 /** SplitText meet breedtes: bouw een tijdlijn pas als de fonts er zijn. useGsap wacht hierop. */
-export const fontsKlaar = Promise.all([inter.waitUntilDone(), mono.waitUntilDone(), caveat.waitUntilDone()]);
+export const fontsKlaar = Promise.all([plex.waitUntilDone(), mono.waitUntilDone(), pixel.waitUntilDone()]);
 
 export const KLEUR = {
-  bg: "#FAF8F5", // achtergrond
-  vlak: "#FFFFFF", // kaarten, knopen
-  lijn: "#E6E1D8", // fijne lijnen, randen
-  tekst: "#1F1D1A",
-  stil: "#5F5A52", // labels, tweede regel
-  accent: "#C4402F", // het enige kleuraccent
-  opAccent: "#FFFFFF", // tekst op een vlak in de accentkleur
-  zacht: "#FBEAE6", // zacht accentvlak, zoals op de webpagina
+  bg: "#F6F8FB", // --tim-papier
+  vlak: "#FFFFFF", // --tim-paneel
+  lijn: "#DCE3EC", // --tim-lijn
+  tekst: "#0B1F3A", // --tim-tekst (navy)
+  stil: "#46566B", // --tim-grijs
+  accent: "#0055AA", // --tim-blauw: nadruk in tekst
+  blauwDonker: "#003B7A", // --tim-blauw-donker
+  oranje: "#FF8A00", // --tim-oranje: enkel vlakken, lijnen en knoppen, nooit tekst op licht
+  oranjeLicht: "#FFB766", // --tim-oranje-licht: tekst op blauw
+  opAccent: "#FFFFFF", // tekst op blauw
+  zacht: "#E6EEF7", // zacht blauw vlak, zoals de labels op de webpagina
 };
 
 // Eén signatuur-easing voor bijna alles, één voor wat weggaat, één met overschot voor een pop.
