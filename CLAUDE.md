@@ -84,6 +84,19 @@ de skill `tim-merk` (plugin timdams-skills). De pagina's linken naar die laag (s
 komen uit `snippets.html`); `docs/style.css` gebruikt enkel de `--tim-*`-variabelen. De promoclip volgt
 hetzelfde merk via `promo/src/stijl/thema.ts` en eindigt op pixel-Tim (`promo/public/pixel-tim.svg`).
 
+## PageToPrompt (meta-tags)
+
+Elke html-pagina in `docs/` heeft in haar `<head>`, na de viewport-regel, twee tags voor Tims
+Chrome-extensie PageToPrompt:
+
+```html
+<meta name="pagetoprompt:repo" content="timdams/TimsSkills">
+<meta name="pagetoprompt:source" content="docs/<bestand>.html">
+```
+
+**Een nieuwe pagina in `docs/` krijgt ze er met de hand bij**, met haar eigen pad als `source`. Er is
+geen generator die het doet.
+
 ## Wat hier niet in hoort
 
 Deze repo is **publiek**. Niets uit interne documenten van AP (huisstijlgids, nota's, namen van
