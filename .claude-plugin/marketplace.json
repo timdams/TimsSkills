@@ -1,0 +1,19 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "timsskills",
+  "description": "Skills van Tim Dams voor collega's zonder technische achtergrond: Claude regelt de techniek, jij beslist over de inhoud.",
+  "owner": {
+    "name": "Tim Dams"
+  },
+  "plugins": [
+    {
+      "name": "tims-skills",
+      "description": "Filmpjes maken uit je eigen lesmateriaal (kennisclip, promo of reel, interactieve clip), met begeleiding stap voor stap.",
+      "author": {
+        "name": "Tim Dams"
+      },
+      "category": "productivity",
+      "source": "./plugins/tims-skills"
+    }
+  ]
+}

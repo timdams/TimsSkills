@@ -1,0 +1,9 @@
+/* Huisstijl van deze clip: overschrijf enkel de variabelen uit motor.css die je wilt wijzigen. */
+:root {
+  --accent: #e2790a;
+  --accent-donker: #a85500;
+  --accent-licht: #f6c58f;
+  /* Fonts: lokaal bestand met @font-face (nooit Google Fonts via URL, de render heeft geen netwerk). */
+  /* --font-titel: "Inter", system-ui, sans-serif; */
+  /* --font-hand: "Caveat", cursive; */
+}

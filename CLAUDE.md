@@ -1,0 +1,78 @@
+# TimsSkills
+
+Publieke repo met skills die Tim deelt met collega's (docenten, begeleiders, administratie) **zonder
+IT-achtergrond**. Ze installeren de skills in de Claude-desktop-app en werken in het tabblad Code. Elke
+skill hier wordt gemaakt vanuit hun standpunt: wie de skill gebruikt, weet niet wat een terminal, npm of
+een pad is, en hoeft dat ook niet te leren.
+
+## Opbouw
+
+```
+.claude-plugin/marketplace.json   de marketplace "timsskills"
+plugins/tims-skills/              de plugin met alle skills
+  .claude-plugin/plugin.json      versie: verhogen bij elke wijziging, anders komt de update niet aan
+  skills/<naam>/SKILL.md
+scripts/                          onderhoud (bv. motoren gelijkzetten met myskills)
+```
+
+De skills zijn in het Nederlands, net als wat ze tegen de gebruiker zeggen.
+
+## De regels voor elke skill: de begeleider
+
+Een skill in deze repo maakt van Claude een **begeleider**. De gebruiker beslist over inhoud en smaak,
+Claude regelt de techniek. Elke SKILL.md bevat deze houding, in eigen woorden en op maat van de taak:
+
+1. **Gewone taal.** "Het programma dat de video maakt", niet "Node.js". Een technische naam enkel als
+   de gebruiker die in een venster zal zien.
+2. **Vooraf aankondigen.** Voor elke installatie, elke toestemmingsvraag en elke stap die lang duurt:
+   wat er gebeurt, waarom, hoe lang, en wat de gebruiker moet doen ("klik op **Allow**", "vul het
+   wachtwoord van je computer in"). Nooit een venster dat uit het niets opduikt.
+3. **De juiste vragen, niet meer.** Vragen als meerkeuze met een aanrader en het gevolg van elke keuze
+   in één zin. Hoogstens twee vragenrondes voor er iets gemaakt wordt. Wat al gezegd of meegegeven is,
+   wordt niet opnieuw gevraagd.
+4. **Problemen zelf oplossen.** Een foutmelding lost Claude op; de gebruiker hoort enkel wat die moet
+   doen of beslissen. Lukt het echt niet (geen rechten op de computer), dan zegt de skill eerlijk wat
+   er nodig is en bij wie ze terechtkunnen, met de exacte namen om door te geven.
+5. **Tonen voor het af is.** Een plan of storyboard in gewone taal, een tussenresultaat, en pas dan het
+   geheel.
+6. **Vaste plek voor resultaten** in de documentenmap, en op het einde altijd het volledige pad.
+7. **Windows en Mac.** Elk commando voor beide, of een manier die op beide werkt.
+8. **Niets publiceren** namens de gebruiker. De skill legt uit hoe het in Canvas, Teams of op Instagram
+   komt; de gebruiker doet het zelf.
+
+Een skill testen: lees ze alsof je een collega bent die vandaag voor het eerst Claude opent. Elke vraag
+die die collega niet kan beantwoorden, en elk venster dat niet aangekondigd is, is een fout.
+
+## Schrijven voor de skills
+
+- Een SKILL.md is geschreven voor Claude, niet voor de collega: kort, stappen met een duidelijk einde,
+  details in `references/` achter een pointer. De `description` noemt de situaties waarin de skill moet
+  starten, in de woorden die een collega zou gebruiken ("filmpje", "uitlegvideo"), niet in vaktermen.
+- Wat de skill tegen de gebruiker zegt: Nederlands met Vlaamse kleur, je-vorm, korte zinnen, geen
+  gedachtestreepjes, geen jargon.
+- De README is de voorpagina voor collega's en is geschreven in Tims stem (lector). Elke nieuwe skill
+  krijgt er een stukje: wat ze doet, een voorbeeldvraag, wat je nodig hebt.
+
+## Wat hier niet in hoort
+
+Deze repo is **publiek**. Niets uit interne documenten van AP (huisstijlgids, nota's, namen van
+contactpersonen), geen sleutels of tokens, geen verwijzingen naar Tims privérepo's die de gebruiker
+toch niet kan openen. Interne regels vat je samen als een algemene raad ("vraag het aan de
+communicatiedienst").
+
+## Kopieën uit myskills
+
+Sommige skills bundelen techniek uit Tims privérepo `myskills` (bv. de **motoren** van `filmpje-maken`).
+Die kopieën blijven letterlijk, zodat ze gelijk te zetten zijn:
+
+- Pas een motor aan in `myskills`, niet hier.
+- `bash scripts/sync-motoren.sh` kopieert ze opnieuw (verwacht `myskills` naast deze repo).
+- Wat in de kopie niet klopt voor collega's (de naam Tim, skills die hier niet bestaan, betaalde
+  diensten), vang je op in de **vertaalregels** van de SKILL.md die de motor gebruikt. Komt er na een
+  sync een nieuwe verwijzing bij, vul dan die regels aan.
+
+## Een wijziging uitbrengen
+
+1. `claude plugin validate .` en `claude plugin validate ./plugins/tims-skills`
+2. Verhoog `version` in `plugins/tims-skills/.claude-plugin/plugin.json`
+3. Commit en push. Collega's krijgen de update via `/plugin marketplace update timsskills`.

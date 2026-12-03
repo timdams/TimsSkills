@@ -1,0 +1,13 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "tims-skills",
+  "version": "0.1.0",
+  "description": "Filmpjes maken uit je eigen lesmateriaal (kennisclip, promo of reel, interactieve clip), met begeleiding stap voor stap. Claude regelt de techniek en zegt vooraf wat er gebeurt.",
+  "author": {
+    "name": "Tim Dams"
+  },
+  "homepage": "https://github.com/timdams/TimsSkills",
+  "repository": "https://github.com/timdams/TimsSkills",
+  "license": "MIT",
+  "keywords": ["onderwijs", "kennisclip", "video", "reel", "interactief", "docenten"]
+}

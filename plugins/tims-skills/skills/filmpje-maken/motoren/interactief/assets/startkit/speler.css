@@ -1,0 +1,73 @@
+/* Speler voor een stappenclip (zie speler.js). Enkel in de preview (?speler=1) en de export, nooit in de render. */
+html.speler, html.speler body { width: 100%; height: 100%; overflow: hidden; }
+html.speler body { display: flex; flex-direction: column; background: #15171b; font-family: system-ui, sans-serif; }
+
+/* De compositie blijft 1920x1080 en wordt geschaald (speler.js). */
+.sp-buhne { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; cursor: pointer; }
+.sp-buhne #root { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+
+/* In de speler wacht de student zelf: geen timer bij een voorspelvraag, geen voortgangsbalk in beeld. */
+html.speler .vs-timer, html.speler #voortgang { display: none !important; }
+
+.sp-balk { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #0f1114; color: #e6e8eb; }
+.sp-balk button { font: 600 16px/1 system-ui, sans-serif; min-height: 44px; min-width: 44px; padding: 0 16px; border-radius: 8px;
+  border: 1px solid #3a3f47; background: #23262d; color: inherit; cursor: pointer; white-space: nowrap; }
+.sp-balk button:hover:not(:disabled) { background: #2d313a; }
+.sp-balk button.hoofd { background: var(--accent); border-color: var(--accent); color: var(--op-accent); min-width: 120px; }
+.sp-balk button:disabled { opacity: .4; cursor: default; }
+.sp-balk button.gelukt { border-color: #1f9d6b; background: #1f9d6b; color: #fff; }
+.sp-balk button[hidden] { display: none; }
+.sp-buhne:focus-visible, .sp-balk button:focus-visible, .sp-lijst button:focus-visible { outline: 3px solid var(--accent-licht); outline-offset: 2px; }
+.sp-teller { font-size: 15px; color: #b8bdc6; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sp-voortgang { flex: 1 1 80px; height: 6px; background: #2a2e35; border-radius: 3px; overflow: hidden; }
+.sp-vul { height: 100%; width: 0; background: var(--accent); transition: width .25s; }
+
+/* De clip speelt: onder het beeld loopt de huidige stap vol, net als de knop "Volgende stap", en naast de teller
+   klopt een bolletje. Zonder dat lijkt het beeld tijdens de leestijd stil te staan en klikt men te vroeg verder. */
+.sp-stapbalk { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(255,255,255,.10);
+  pointer-events: none; opacity: 0; transition: opacity .2s; }
+.sp-stapvul { height: 100%; width: 0; background: var(--accent); }
+html.sp-speelt .sp-stapbalk { opacity: 1; }
+.sp-balk #sp-volgende { background-image: linear-gradient(to right, color-mix(in srgb, var(--accent) 55%, transparent) var(--vul, 0%), transparent var(--vul, 0%)); }
+html.sp-speelt .sp-teller::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%;
+  background: var(--accent); vertical-align: 1px; animation: sp-puls 1.2s ease-in-out infinite; }
+@keyframes sp-puls { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { html.sp-speelt .sp-teller::before { animation: none; } }
+
+/* Een vraag staat open: de keuzes als knoppen boven de balk, en ook aanklikbaar op het beeld. */
+.sp-antwoorden { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px;
+  background: #1b1d22; color: #e6e8eb; border-top: 2px solid var(--accent); }
+.sp-antwoorden[hidden] { display: none; }
+.sp-vraagtekst { font: 600 16px system-ui, sans-serif; margin-right: 4px; }
+.sp-antwoorden button { font: 500 16px/1.25 system-ui, sans-serif; min-height: 44px; padding: 6px 14px; border-radius: 8px; text-align: left;
+  border: 1px solid #3a3f47; background: #23262d; color: inherit; cursor: pointer; max-width: 100%; }
+.sp-antwoorden button b { color: var(--accent); margin-right: 4px; }
+.sp-antwoorden button:hover:not(:disabled) { border-color: var(--accent); }
+.sp-antwoorden button.hoofd { background: var(--accent); border-color: var(--accent); color: var(--op-accent); }
+.sp-antwoorden button.fout { border-color: var(--fout); color: #ff9da0; text-decoration: line-through; cursor: default; }
+.sp-antwoorden button:focus-visible { outline: 3px solid var(--accent-licht); outline-offset: 2px; }
+.sp-melding { font: 600 15px system-ui, sans-serif; color: #ff9da0; }
+html.speler .vs-keuze.sp-kiesbaar { cursor: pointer; outline: 3px dashed color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 4px; }
+html.speler .vs-keuze.sp-kiesbaar:hover { outline-style: solid; }
+/* Fout gekozen: rood en even schudden. `translate` botst niet met de transform die GSAP zet. */
+html.speler .vs-keuze.sp-fout { outline: 3px solid var(--fout); background: color-mix(in srgb, var(--fout) 14%, var(--kaart)); animation: sp-schud .4s; }
+@keyframes sp-schud { 0%, 100% { translate: 0; } 20% { translate: -12px; } 40% { translate: 10px; } 60% { translate: -6px; } 80% { translate: 3px; } }
+
+.sp-lijst { position: fixed; right: 14px; bottom: 74px; z-index: 10; width: min(440px, calc(100vw - 28px)); max-height: 60vh; overflow: auto;
+  padding: 6px; background: #1b1d22; border: 1px solid #3a3f47; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+.sp-lijst[hidden] { display: none; }
+.sp-lijst ol { list-style: none; }
+.sp-lijst button { width: 100%; text-align: left; font: 15px/1.35 system-ui, sans-serif; color: #e6e8eb; background: none; border: 0;
+  border-radius: 6px; padding: 10px 12px; cursor: pointer; }
+.sp-lijst button:hover { background: #2a2e35; }
+.sp-lijst button[aria-current="step"] { background: color-mix(in srgb, var(--accent) 30%, transparent); font-weight: 600; }
+
+/* Gsm: enkel de iconen, de knoppen blijven groot genoeg om te tikken. */
+@media (max-width: 640px) {
+  .sp-balk { gap: 6px; padding: 8px; }
+  .sp-balk .sp-lang { display: none; }
+  .sp-balk button { padding: 0 12px; }
+  .sp-balk button.hoofd { min-width: 0; flex: 1 1 auto; }
+  .sp-voortgang { display: none; }
+  .sp-lijst { bottom: 66px; }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "kennisclip",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "klaar": "node -e \"for (const f of ['gsap.min.js','MotionPathPlugin.min.js']) require('fs').copyFileSync('node_modules/gsap/dist/'+f, f)\"",
+    "check": "hyperframes lint .",
+    "render": "hyperframes render . -q draft -o out/clip.mp4",
+    "render:hoog": "hyperframes render . -q high -o out/clip.mp4"
+  },
+  "dependencies": {
+    "gsap": "3.14.2",
+    "hyperframes": "0.8.144"
+  }
+}

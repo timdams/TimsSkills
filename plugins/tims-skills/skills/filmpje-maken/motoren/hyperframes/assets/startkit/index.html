@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Startkit kennisclip</title>
+<!-- Alles lokaal: de render heeft geen netwerk. gsap.min.js en MotionPathPlugin.min.js uit node_modules/gsap/dist. -->
+<link rel="stylesheet" href="motor.css" />
+<link rel="stylesheet" href="thema.css" />
+<script src="gsap.min.js"></script>
+<script src="MotionPathPlugin.min.js"></script>
+</head>
+<body>
+<!--
+  Elke scène is een .clip met data-start en data-duration (seconden). Dat zijn de enige tijden in de HTML:
+  het script leest ze. Elke scène behalve de laatste duurt OVERLAP (0.45 s) langer dan haar beurt, zodat de volgende
+  over haar heen kan komen. Overlappende scènes staan op een andere track (0 en 3 afwisselen); 1 en 2 zijn
+  ondertitels en voortgang.
+-->
+<div id="root" data-composition-id="main" data-start="0" data-duration="36.5" data-width="1920" data-height="1080">
+
+<div id="s0" class="clip scene scene-titel" data-start="0" data-duration="4.95" data-track-index="0">
+  <div class="links" id="s0-links">
+    <div class="kicker">Programmeren · Hoofdstuk 7</div>
+    <div class="titel">Wat is een array?</div>
+    <div class="titel-streep"></div>
+    <div class="ondertitel">Veel waarden onder één naam</div>
+  </div>
+</div>
+
+<div id="s1" class="clip scene scene-opsomming" data-start="4.5" data-duration="9.45" data-track-index="3">
+  <div class="kop" id="s1-kop"><div class="titel">Drie dingen om te onthouden</div><div class="titel-streep" id="s1-streep"></div></div>
+  <div class="punten">
+    <div class="punt" id="s1-p0" data-t="1.0"><span class="pnr"><span class="ster">✱<span class="ster-aan" id="s1-p0-ster">✱</span></span>01</span><span class="ptekst">Een array heeft een <b>vaste lengte</b></span><span class="pcode" id="s1-p0-code">new int[5]</span></div>
+    <div class="punt" id="s1-p1" data-t="3.6"><span class="pnr"><span class="ster">✱<span class="ster-aan" id="s1-p1-ster">✱</span></span>02</span><span class="ptekst">Alle elementen hebben <b>hetzelfde type</b></span></div>
+    <div class="punt" id="s1-p2" data-t="6.2"><span class="pnr"><span class="ster">✱<span class="ster-aan" id="s1-p2-ster">✱</span></span>03</span><span class="ptekst">De index begint bij <b>nul</b></span><span class="pcode" id="s1-p2-code">a[0]</span></div>
+  </div>
+</div>
+
+<div id="s2" class="clip scene scene-code" data-start="13.5" data-duration="10.45" data-track-index="0">
+  <div class="kop" id="s2-kop"><div class="titel">Een element opvragen</div><div class="titel-streep" id="s2-streep"></div></div>
+  <div class="midden">
+    <div class="camera" id="s2-cam">
+      <div class="codeblok" id="s2-code" style="width:1300px">
+        <div class="kopje"><span>Program.cs</span><span class="run" id="s2-run">▶</span></div>
+        <!-- data-markeer: token dat op dat moment (s, t.o.v. de scène) omcirkeld wordt -->
+        <div class="regels">
+          <div class="coderegel" id="s2-r1"><div class="licht" id="s2-l1" style="opacity:0"></div><span class="nr">1</span><span class="tekst"><span class="typ" id="s2-t1">int[] getallen = { 4, 8, 15, 16, 23 };</span></span></div>
+          <div class="coderegel" id="s2-r2" data-markeer="getallen[2]" data-t="5.2"><div class="licht" id="s2-l2" style="opacity:0"></div><span class="nr">2</span><span class="tekst"><span class="typ" id="s2-t2">Console.WriteLine(getallen[2]);</span></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="terminal" id="s2-uit" style="width:1300px"><div class="kopbalk"><span class="prompt">&gt;</span><span>UITVOER</span></div><div class="uitregels"><div class="uitregel" id="s2-u0" style="opacity:0">15</div></div></div>
+  </div>
+</div>
+
+<div id="s3" class="clip scene scene-weegschaal" data-start="23.5" data-duration="8.45" data-track-index="3">
+  <div class="kop" id="s3-kop"><div class="titel">for of foreach?</div><div class="titel-streep" id="s3-streep"></div></div>
+  <div class="ws">
+    <svg class="ws-svg" id="s3-ws" viewBox="0 0 1000 560" style="opacity:0">
+      <rect class="ws-paal" x="492" y="130" width="16" height="360"/><rect class="ws-paal" x="380" y="484" width="240" height="24" rx="8"/>
+      <g id="s3-l"><line class="touw" x1="160" y1="130" x2="50" y2="290"/><line class="touw" x1="160" y1="130" x2="270" y2="290"/>
+        <rect x="30" y="290" width="260" height="170" rx="12" fill="var(--accent-donker)"/>
+        <text class="ws-tekst" x="160" y="375" text-anchor="middle" dominant-baseline="central">for</text>
+        <rect class="ws-schaal" x="15" y="460" width="290" height="14" rx="7"/></g>
+      <g id="s3-r"><line class="touw" x1="840" y1="130" x2="730" y2="290"/><line class="touw" x1="840" y1="130" x2="950" y2="290"/>
+        <rect x="710" y="290" width="260" height="170" rx="12" fill="var(--accent)"/>
+        <text class="ws-tekst" x="840" y="375" text-anchor="middle" dominant-baseline="central">foreach</text>
+        <rect class="ws-schaal" x="695" y="460" width="290" height="14" rx="7"/></g>
+      <g id="s3-balk"><rect class="ws-paal" x="146" y="122" width="708" height="16" rx="8"/><circle class="ws-paal" cx="500" cy="130" r="18"/></g>
+    </svg>
+    <div class="ws-slot" id="s3-slot" style="opacity:0">allebei goed</div>
+  </div>
+</div>
+
+<div id="s4" class="clip scene scene-kerncijfer" data-start="31.5" data-duration="5" data-track-index="0">
+  <div class="titel" id="s4-kop">Onthoud</div>
+  <div class="kernrij"><div class="kernwaarde" id="s4-waarde">0</div></div>
+  <div class="kernlabel" id="s4-label">is de index van het eerste element</div>
+</div>
+
+<!-- Ondertitels zonder stem: een hele zin tegelijk. data-van/data-tot in seconden vanaf de start van de clip. -->
+<div id="ondertitels" class="clip ondertitels lezen" data-start="0" data-duration="36.5" data-track-index="1">
+  <div class="zin" data-van="0.5" data-tot="4.3"><div class="pil">Wat is een array, en waarom zou je er een gebruiken?</div></div>
+  <div class="zin" data-van="5.3" data-tot="8"><div class="pil">Een array heeft een vaste lengte.</div></div>
+  <div class="zin" data-van="8.1" data-tot="10.6"><div class="pil">Alle elementen hebben hetzelfde type.</div></div>
+  <div class="zin" data-van="10.7" data-tot="13.4"><div class="pil">En de index begint bij nul.</div></div>
+  <div class="zin" data-van="14" data-tot="18.4"><div class="pil">We maken een array met vijf getallen.</div></div>
+  <div class="zin" data-van="18.5" data-tot="23.4"><div class="pil">Index twee is het derde element: vijftien.</div></div>
+  <div class="zin" data-van="24" data-tot="31.3"><div class="pil">Om een array te doorlopen, werken for en foreach allebei.</div></div>
+  <div class="zin" data-van="32" data-tot="36.3"><div class="pil">Onthoud: tellen begint bij nul.</div></div>
+</div>
+
+<div id="voortgang" class="clip voortgang" data-start="0" data-duration="36.5" data-track-index="2"><div class="vg-spoor"><div class="vg-vul" id="vg-vul"></div></div></div>
+
+<!-- Stem: per scène een audio-element met id, src, data-start, data-duration en data-volume (zie SKILL.md).
+     Niet als voorbeeld in commentaar zetten: de lint leest ook tags in commentaar. -->
+</div>
+
+<script>
+window.__timelines = window.__timelines || {};
+gsap.registerPlugin(MotionPathPlugin);
+const tl = gsap.timeline({ paused: true });
+const OVERLAP = 0.45;
+const r = (n) => Math.round(n * 1000) / 1000;
+const $ = (sel) => document.querySelector(sel);
+const totaal = +$("#root").dataset.duration;
+
+// Regel: de eerste tween op een element zet zijn beginstand (fromTo, standaard). Elke latere tween op hetzelfde element
+// krijgt immediateRender:false, anders zet ze bij het opbouwen haar beginstand en wint de laatste. Dat doet `later`.
+const later = (sel, van, naar, t) => tl.fromTo(sel, van, { ...naar, immediateRender: false }, r(t));
+const inkomend = (sel, t, van = { opacity: 0, y: 30 }) =>
+  tl.fromTo(sel, van, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.65, ease: "back.out(1.3)" }, r(t));
+const plop = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.3, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.55, ease: "back.out(2.2)" }, r(t));
+
+// Handgetekende ellips rond n tekens (vast pad, geen toeval: seek-veilig). viewBox met de echte verhouding.
+function cirkel(n) {
+  const w = (n + 0.9) * 60, h = 195;
+  const x = (v) => Math.round((v / 100) * w), y = (v) => Math.round((v / 40) * h);
+  return { viewBox: `0 0 ${w} ${h}`, d: `M${x(10)} ${y(9)} C ${x(30)} ${y(1)}, ${x(78)} ${y(1)}, ${x(93)} ${y(11)} C ${x(102)} ${y(19)}, ${x(96)} ${y(33)}, ${x(70)} ${y(37)} C ${x(45)} ${y(40)}, ${x(12)} ${y(38)}, ${x(5)} ${y(27)} C ${x(0)} ${y(18)}, ${x(8)} ${y(9)}, ${x(26)} ${y(6)}` };
+}
+
+const scenes = [...document.querySelectorAll(".scene")].map((el, i, lijst) => {
+  const t0 = +el.dataset.start;
+  const laatste = i === lijst.length - 1;
+  return { el, id: "#" + el.id, t0, duur: +el.dataset.duration - (laatste ? 0 : OVERLAP), laatste };
+});
+
+// Overgangen: binnenkomen over de vorige heen, weggaan = snel vervagen en rustig wegzweven.
+for (const s of scenes) {
+  tl.fromTo(s.el, { opacity: 0, y: 50, scale: 0.985 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, s.t0);
+  if (!s.laatste) {
+    later(s.el, { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power1.out" }, s.t0 + s.duur - 0.05);
+    later(s.el, { y: 0, scale: 1 }, { y: -40, scale: 0.97, duration: OVERLAP, ease: "power2.in" }, s.t0 + s.duur - 0.05);
+  }
+  if ($(s.id + "-kop")) inkomend(s.id + "-kop", s.t0 + 0.2);
+  if ($(s.id + "-streep")) tl.fromTo(s.id + "-streep", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, r(s.t0 + 0.45));
+}
+const [s0, s1, s2, s3, s4] = scenes;
+
+/* Titel */
+inkomend("#s0-links", s0.t0 + 0.1);
+
+/* Opsomming: elk punt komt op zijn moment en is dan actief; het vorige zakt weg naar grijs. */
+const punten = [...s1.el.querySelectorAll(".punt")];
+punten.forEach((p, k) => {
+  const t = s1.t0 + +p.dataset.t, sel = "#" + p.id;
+  tl.fromTo(sel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, r(t));
+  tl.fromTo(sel + "-ster", { opacity: 0, scale: 0.3, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2.2)" }, r(t));
+  if ($(sel + "-code")) tl.fromTo(sel + "-code", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: "back.out(1.4)" }, r(t + 0.15));
+  const volgende = punten[k + 1];
+  if (volgende) {
+    const tNa = s1.t0 + +volgende.dataset.t;
+    later(sel, { opacity: 1 }, { opacity: 0.38, duration: 0.35 }, tNa);
+    later(sel + "-ster", { opacity: 1 }, { opacity: 0, duration: 0.3 }, tNa);
+  }
+});
+
+/* Code: regels typen zich (breedte in ch, in stappen), cursor in de rand; dan oplichten, omcirkelen, uitvoeren. */
+inkomend("#s2-code", s2.t0 + 0.2, { opacity: 0, y: 24 });
+let tTyp = s2.t0 + 0.6;
+for (const regel of s2.el.querySelectorAll(".coderegel")) {
+  const typ = regel.querySelector(".typ"), n = typ.textContent.length, duur = r(n / 24);
+  tl.fromTo(regel, { opacity: 0 }, { opacity: 1, duration: 0.01 }, r(tTyp));
+  tl.fromTo(typ, { width: "0ch" }, { width: n + "ch", duration: duur, ease: `steps(${n})` }, r(tTyp));
+  tl.set(typ, { borderRightColor: "var(--accent)" }, r(tTyp));
+  later(typ, { borderRightColor: "var(--accent)" }, { borderRightColor: "transparent", duration: 0.01 }, tTyp + duur + 0.15);
+  tTyp += duur + 0.3;
+
+  const token = regel.dataset.markeer;
+  if (!token) continue;
+  const kol = typ.textContent.indexOf(token), v = cirkel(token.length), t = s2.t0 + +regel.dataset.t;
+  regel.querySelector(".tekst").insertAdjacentHTML("beforeend",
+    `<svg class="cirkel" style="left:calc(${kol}ch - .45ch);width:calc(${token.length}ch + .9ch)" viewBox="${v.viewBox}" preserveAspectRatio="none"><path pathLength="1" d="${v.d}"/></svg>`);
+  tl.fromTo(regel.querySelector(".licht"), { opacity: 0 }, { opacity: 1, duration: 0.25 }, r(t));
+  // autoRound:false, anders springt de dash-offset van 1 naar 0 (GSAP rondt af op hele getallen).
+  tl.fromTo(regel.querySelector(".cirkel path"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, duration: 0.5, ease: "power1.inOut" }, r(t + 0.1));
+  // Camera: licht inzoomen op de regel, uitzoomen voor de uitvoer komt.
+  tl.fromTo("#s2-cam", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.07, transformOrigin: `30% ${regel.offsetTop + regel.offsetHeight / 2}px`, duration: 0.9, ease: "power2.inOut" }, r(t - 0.2));
+  later("#s2-cam", { scale: 1.07 }, { scale: 1, duration: 0.7, ease: "power2.inOut" }, s2.t0 + 7.2);
+}
+const tRun = s2.t0 + 8;
+tl.fromTo("#s2-run", { scale: 1, color: "var(--code-zacht)" }, { scale: 0.8, color: "var(--accent)", duration: 0.12 }, r(tRun));
+later("#s2-run", { scale: 0.8 }, { scale: 1, duration: 0.18 }, tRun + 0.13);
+inkomend("#s2-uit", tRun + 0.2);
+tl.fromTo("#s2-u0", { opacity: 0 }, { opacity: 1, duration: 0.05 }, r(tRun + 0.5));
+
+/* Weegschaal: schommelt uit en komt tot rust op het moment van de uitspraak. Hoeken vooraf berekend. */
+{
+  const ARM = 340, MIDDEN = 500, TOP = 130, SCHOMMEL = 2.4;
+  const uitkomst = "gelijk"; // of "links" / "rechts": die kant blijft zwaarder
+  const eindHoek = uitkomst === "links" ? -10 : uitkomst === "rechts" ? 10 : 0;
+  const uitslag = uitkomst === "links" ? 8 : uitkomst === "rechts" ? -8 : 14;
+  const hoeken = [1, -0.65, 0.35, -0.15, 0].map((f) => r(eindHoek + uitslag * f));
+  const stand = (h) => {
+    const zak = r(ARM * Math.sin((h * Math.PI) / 180)), opzij = r(ARM * (1 - Math.cos((h * Math.PI) / 180)));
+    return { balk: { rotation: h }, l: { y: -zak, x: opzij }, r: { y: zak, x: -opzij } };
+  };
+  tl.fromTo("#s3-ws", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, r(s3.t0 + 0.35));
+  const begin = stand(hoeken[0]);
+  tl.set("#s3-balk", { rotation: hoeken[0], svgOrigin: `${MIDDEN} ${TOP}` }, s3.t0);
+  tl.set("#s3-l", begin.l, s3.t0);
+  tl.set("#s3-r", begin.r, s3.t0);
+  const tRust = s3.t0 + 5.6; // het woord van de uitspraak ("allebei")
+  const stap = SCHOMMEL / (hoeken.length - 1);
+  for (let k = 0; k + 1 < hoeken.length; k++) {
+    const t = tRust - SCHOMMEL + k * stap, [van, naar] = [stand(hoeken[k]), stand(hoeken[k + 1])];
+    const opt = { duration: stap, ease: "sine.inOut" };
+    later("#s3-balk", van.balk, { ...naar.balk, ...opt }, t);
+    later("#s3-l", van.l, { ...naar.l, ...opt }, t);
+    later("#s3-r", van.r, { ...naar.r, ...opt }, t);
+  }
+  later("#s3-slot", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, tRust - 0.1);
+  if (uitkomst === "gelijk") later("#s3-l, #s3-r", { y: 0 }, { y: -14, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1 }, tRust + 0.1);
+}
+
+/* Kerncijfer: de waarde springt op, het label volgt. */
+inkomend("#s4-kop", s4.t0 + 0.2);
+tl.fromTo("#s4-waarde", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.6)" }, r(s4.t0 + 0.35));
+inkomend("#s4-label", s4.t0 + 0.8);
+
+/* Ondertitels en voortgang */
+for (const z of document.querySelectorAll("#ondertitels .zin")) {
+  tl.set(z, { opacity: 0 }, 0);
+  tl.set(z, { opacity: 1 }, +z.dataset.van);
+  tl.set(z, { opacity: 0 }, +z.dataset.tot);
+}
+tl.fromTo("#vg-vul", { scaleX: 0 }, { scaleX: 1, duration: totaal, ease: "none" }, 0);
+
+tl.set({}, {}, totaal); // de tijdlijn duurt precies zo lang als de clip
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
