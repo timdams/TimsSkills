@@ -6,6 +6,8 @@ worden, dan zegt Claude vooraf wat er gebeurt en waar je moet klikken.
 
 *Tim Dams, lector AP Hogeschool Antwerpen*
 
+**Liever een overzichtelijke pagina?** Kijk op [timdams.github.io/TimsSkills](https://timdams.github.io/TimsSkills/).
+
 ## Wat zit erin
 
 ### Filmpje maken

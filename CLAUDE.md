@@ -13,6 +13,7 @@ plugins/tims-skills/              de plugin met alle skills
   .claude-plugin/plugin.json      versie: verhogen bij elke wijziging, anders komt de update niet aan
   skills/<naam>/SKILL.md
 scripts/                          onderhoud (bv. motoren gelijkzetten met myskills)
+docs/index.html                   de webpagina voor collega's (GitHub Pages, uit de map docs/ op main)
 ```
 
 De skills zijn in het Nederlands, net als wat ze tegen de gebruiker zeggen.
@@ -52,6 +53,9 @@ die die collega niet kan beantwoorden, en elk venster dat niet aangekondigd is, 
   gedachtestreepjes, geen jargon.
 - De README is de voorpagina voor collega's en is geschreven in Tims stem (lector). Elke nieuwe skill
   krijgt er een stukje: wat ze doet, een voorbeeldvraag, wat je nodig hebt.
+- Dat stukje komt ook als kaartje (`<article class="card" id="<skillnaam>">`) in `docs/index.html`,
+  de pagina waar collega's naartoe gestuurd worden. README en pagina zeggen hetzelfde; verandert de
+  installatie, pas dan beide aan. Een kaartje is rechtstreeks te delen via `#<skillnaam>`.
 
 ## Wat hier niet in hoort
 
