@@ -54,6 +54,11 @@ Zo begin je, bijvoorbeeld:
 
 > Teken dit mooi na. *(en sleep een foto van je bordschets erbij)*
 
+Het sterke punt: je krijgt gewone beeldbestanden in je documentenmap, en een hele reeks figuren voor
+je cursus komt er in dezelfde stijl en kleuren uit. Wil je eerder een mockup, het scherm van een app
+of een flyer met veel opmaak, dan werkt de ingebouwde designer van Claude beter. Claude zegt het je
+als dat zo is.
+
 ## Installeren
 
 Je hebt nodig:

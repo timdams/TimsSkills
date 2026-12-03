@@ -87,6 +87,24 @@ Bijsturen tot de gebruiker tevreden is.
 Volg [references/opleveren.md](references/opleveren.md): wat er in de map staat, een alt-tekst, het
 volledige pad, en hoe de tekening in PowerPoint, Word of Canvas komt. Zelf plaats je niets online.
 
+## Deze skill of de designer van Claude
+
+Claude heeft ook een ingebouwde designer: een ontwerp op een canvas dat je samen bijschuift en
+bekijkt. Elk heeft zijn sterkte:
+
+| Deze skill | De designer |
+|---|---|
+| schema's, figuren, stappenplannen en posters als **beeldbestand** (PNG) in de documentenmap | mockups, het scherm van een app, een affiche of flyer met veel opmaak |
+| veel tekeningen voor een cursus, allemaal in dezelfde stijl en kleuren | één ontwerp waar je nog mee speelt en dat je met het oog schikt |
+| later aanpassen of alle kleuren tegelijk wijzigen via het bouwplan | rechtstreeks bekijken en bijsturen in de app |
+
+- Vraagt de gebruiker duidelijk een mockup, een app-scherm of een opgemaakte affiche of flyer: stel
+  dan in één zin de designer voor ("Daarvoor werkt de designer van Claude beter: je ziet het ontwerp
+  meteen en schuift zelf mee. Zal ik het daar maken?"). Kiest de gebruiker toch een tekening, ga dan
+  gewoon verder.
+- Twijfelgeval (een poster, een overzichtsplaat): vermeld de designer kort in ronde 1 als
+  alternatief, met het verschil in één zin. Bij een gewoon schema of figuur zeg je er niets over.
+
 ## Vaste regels voor de inhoud
 
 - **Niets verzinnen.** Enkel wat in de bron staat of wat de gebruiker vroeg: geen extra iconen,
