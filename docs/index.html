@@ -95,7 +95,7 @@
   }
   .cmd button:hover { background: var(--accent-soft); }
   .cmd button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  img.shot { display: block; margin: 10px 0 0; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  img.shot { display: block; max-width: 100%; height: auto; margin: 10px 0 0; cursor: zoom-in; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
   .note { background: var(--accent-soft); border-radius: var(--radius); padding: 16px 20px; }
   details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; }
   summary { cursor: pointer; font-weight: 600; }
@@ -122,7 +122,7 @@
   <h2>Zo werkt het</h2>
   <div class="steps3">
     <div class="step3"><span class="nr">1</span><h3>Eén keer installeren</h3>
-      <p>Twee regels plakken in de Claude-app. Vijf minuten, en daarna nooit meer.</p></div>
+      <p>Een paar klikken in de Claude-app. Vijf minuten, en daarna nooit meer.</p></div>
     <div class="step3"><span class="nr">2</span><h3>Vragen in gewone taal</h3>
       <p>"Maak een filmpje van hoofdstuk 3." Je hoeft geen skill te kiezen: Claude herkent zelf wat je bedoelt.</p></div>
     <div class="step3"><span class="nr">3</span><h3>Jij beslist, Claude werkt</h3>
@@ -174,20 +174,40 @@
     gewoon wat je wil.</p>
 
   <ol class="install">
-    <li>Open de Claude-app en klik bovenaan op het icoontje <strong>Code</strong>. Het ziet er zo uit
-      (met je muis erop verschijnt het woord "Code"):
-      <img class="shot" src="img/knop-code.png" width="109" height="58"
-        alt="Het icoontje Code: twee schuine haakjes met een schuine streep ertussen, met eronder het woord Code."></li>
-    <li>Kies een map om in te werken, bijvoorbeeld je map <strong>Documenten</strong>.</li>
-    <li>Klik op <strong>Kopieer</strong>, plak de regel in het chatvenster en druk op Enter:
-      <div class="cmd"><code>/plugin marketplace add timdams/TimsSkills</code><button type="button" data-copy>Kopieer</button></div>
-    </li>
-    <li>Doe hetzelfde met deze regel:
-      <div class="cmd"><code>/plugin install tims-skills@timsskills</code><button type="button" data-copy>Kopieer</button></div>
-    </li>
-    <li>Sluit de Claude-app helemaal af en open ze opnieuw.</li>
+    <li>Open de Claude-app en klik bovenaan op het icoontje <strong>Code</strong> (twee schuine haakjes,
+      rechts naast het ballonnetje). Links verschijnt een lijst.
+      <img class="shot" src="img/zijbalk.png" width="275" height="218"
+        alt="Bovenaan het icoontje Code, met eronder de lijst Nieuw, Zoek, Artefacten, Plug-ins en Meer."></li>
+    <li>Klik in die lijst op <strong>Plug-ins</strong>.</li>
+    <li>Klik rechtsboven op <strong>Voeg toe</strong> en kies <strong>Voeg marketplace toe</strong>.
+      <img class="shot" src="img/voeg-toe-menu.png" width="266" height="220"
+        alt="Het menu onder Voeg toe, met de keuze Voeg marketplace toe."></li>
+    <li>Kies <strong>Voeg toe vanuit een repository</strong>.
+      <img class="shot" src="img/vanuit-repository.png" width="540" height="299"
+        alt="Venster Voeg marketplace toe met twee keuzes; de tweede is Voeg toe vanuit een repository."></li>
+    <li>Vul bij <strong>URL</strong> dit in (klik op <strong>Kopieer</strong> en plak het):
+      <div class="cmd"><code>timdams/TimsSkills</code><button type="button" data-copy>Kopieer</button></div>
+      Klik daarna op <strong>Synchroniseer</strong>.
+      <img class="shot" src="img/marketplace-invullen.png" width="528" height="332"
+        alt="Het veld URL met timdams/TimsSkills ingevuld en de knop Synchroniseer."></li>
+    <li>Je ziet nu <strong>Tims skills</strong>. Klik op <strong>Voeg toe aan deze computer</strong>.
+      <img class="shot" src="img/tims-skills-toevoegen.png" width="1000" height="110"
+        alt="Tims skills door Tim Dams, met rechts de knop Voeg toe aan deze computer."></li>
+    <li>Claude waarschuwt dat de skills programma's op je computer mogen starten. Dat klopt: zo maakt
+      Claude bijvoorbeeld je filmpje. Klik op <strong>Ga verder</strong>.
+      <img class="shot" src="img/waarschuwing.png" width="538" height="245"
+        alt="Waarschuwing dat de plug-in code kan uitvoeren, met de knoppen Annuleer en Ga verder."></li>
   </ol>
-  <p class="note">Klaar. Vraag nu gewoon "maak een filmpje van ..." en Claude neemt het over.</p>
+  <p class="note">Klaar als je deze melding ziet: <strong>Tims skills is toegevoegd en klaar voor gebruik.</strong></p>
+
+  <h3 style="margin-top:28px">Aan de slag</h3>
+  <ol class="install">
+    <li>Klik links bovenaan op <strong>+ Nieuw</strong>.</li>
+    <li>Klik op <strong>Kies een map om in te werken</strong> en kies bijvoorbeeld je map <strong>Documenten</strong>.
+      Daar komt wat Claude voor je maakt.
+      <img class="shot" src="img/kies-map.png" width="322" height="36" alt="De knop Kies een map om in te werken."></li>
+    <li>Typ onderaan wat je wil, bijvoorbeeld "maak een filmpje van ...", en druk op Enter. Claude neemt het over.</li>
+  </ol>
 
   <h3 id="updates" style="margin-top:28px">Updates binnenhalen</h3>
   <p>Komt er een nieuwe skill bij of is er iets verbeterd, plak dan deze regel en open de app daarna opnieuw:</p>
@@ -195,9 +215,13 @@
 
   <h3 style="margin-top:28px">Lukt het niet?</h3>
   <details>
-    <summary>Claude begrijpt de regel met /plugin niet</summary>
-    <p>Kijk of je via het icoontje <strong>Code</strong> werkt en niet in het gewone chatvenster. Daar werkt
-      het niet. Kopieer de regel ook opnieuw: er mag geen spatie voor de schuine streep staan.</p>
+    <summary>Ik zie geen Plug-ins of geen Voeg marketplace toe</summary>
+    <p>Dan heb je wellicht een oudere versie van de Claude-app. Werk ze bij, of installeer via een
+      omweg: klik op <strong>+ Nieuw</strong>, kies een map, en plak deze twee regels na elkaar in het
+      chatvenster. Druk na elke regel op Enter.</p>
+    <div class="cmd"><code>/plugin marketplace add timdams/TimsSkills</code><button type="button" data-copy>Kopieer</button></div>
+    <div class="cmd"><code>/plugin install tims-skills@timsskills</code><button type="button" data-copy>Kopieer</button></div>
+    <p>Sluit daarna de Claude-app helemaal af en open ze opnieuw.</p>
   </details>
   <details>
     <summary>Ik vind het icoontje Code niet</summary>
@@ -238,6 +262,10 @@
 
 </div>
 <script>
+  document.querySelectorAll('img.shot').forEach(function (img) {
+    img.title = 'Tik of klik om groter te bekijken';
+    img.addEventListener('click', function () { window.open(img.src, '_blank'); });
+  });
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var text = btn.previousElementSibling.textContent;

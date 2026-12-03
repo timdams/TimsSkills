@@ -38,28 +38,17 @@ Je hebt nodig:
 - een beetje geduld de eerste keer: Claude installeert dan een paar gratis programma's om filmpjes te
   maken. Dat gebeurt één keer.
 
-Stappen:
+Stappen (met schermafbeeldingen op [de webpagina](https://timdams.github.io/TimsSkills/#installeren)):
 
-1. Open de Claude-app en klik bovenaan op het icoontje **Code** (met je muis erop verschijnt het woord
-   "Code"):
+1. Open de Claude-app en klik bovenaan op het icoontje **Code** (twee schuine haakjes).
+2. Klik links op **Plug-ins**.
+3. Klik rechtsboven op **Voeg toe** en kies **Voeg marketplace toe**.
+4. Kies **Voeg toe vanuit een repository**.
+5. Vul bij URL `timdams/TimsSkills` in en klik op **Synchroniseer**.
+6. Klik bij **Tims skills** op **Voeg toe aan deze computer**, en daarna op **Ga verder**.
 
-   ![Het icoontje Code](docs/img/knop-code.png)
-2. Kies een map om in te werken, bijvoorbeeld je map Documenten.
-3. Typ in het chatvenster en druk op Enter:
-
-   ```
-   /plugin marketplace add timdams/TimsSkills
-   ```
-
-4. Daarna:
-
-   ```
-   /plugin install tims-skills@timsskills
-   ```
-
-5. Sluit de Claude-app af en open ze opnieuw.
-
-Klaar. Vraag nu gewoon "maak een filmpje van ..." en Claude neemt het over.
+Klaar als je ziet: *Tims skills is toegevoegd en klaar voor gebruik.* Klik dan op **+ Nieuw**, kies
+een map om in te werken (bijvoorbeeld Documenten) en vraag gewoon "maak een filmpje van ...".
 
 **Updates** binnenhalen: typ `/plugin marketplace update timsskills`, en open de app daarna opnieuw.
 
