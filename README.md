@@ -50,7 +50,8 @@ Stappen (met schermafbeeldingen op [de webpagina](https://timdams.github.io/Tims
 Klaar als je ziet: *Tims skills is toegevoegd en klaar voor gebruik.* Klik dan op **+ Nieuw**, kies
 een map om in te werken (bijvoorbeeld Documenten) en vraag gewoon "maak een filmpje van ...".
 
-**Updates** binnenhalen: typ `/plugin marketplace update timsskills`, en open de app daarna opnieuw.
+**Updates** binnenhalen: **Plug-ins** → **Voeg toe** → **Beheer marketplaces**, dan bij **timsskills**
+op **⋯** → **Controleer op updates**.
 
 ## Goed om te weten
 

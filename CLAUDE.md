@@ -79,4 +79,8 @@ Die kopieën blijven letterlijk, zodat ze gelijk te zetten zijn:
 
 1. `claude plugin validate .` en `claude plugin validate ./plugins/tims-skills`
 2. Verhoog `version` in `plugins/tims-skills/.claude-plugin/plugin.json`
-3. Commit en push. Collega's krijgen de update via `/plugin marketplace update timsskills`.
+3. Commit en push. Collega's halen de update binnen via Plug-ins → Voeg toe → Beheer marketplaces →
+   timsskills → Controleer op updates (zie de pagina).
+
+Schermafbeeldingen voor `docs/img/` knip je bij tot enkel de knop of het venster in kwestie: geen
+sessienamen, eigen plug-ins of verwijzingen naar privérepo's.
