@@ -40,7 +40,10 @@ Je hebt nodig:
 
 Stappen:
 
-1. Open de Claude-app en kies het tabblad **Code**.
+1. Open de Claude-app en klik bovenaan op het icoontje **Code** (met je muis erop verschijnt het woord
+   "Code"):
+
+   ![Het icoontje Code](docs/img/knop-code.png)
 2. Kies een map om in te werken, bijvoorbeeld je map Documenten.
 3. Typ in het chatvenster en druk op Enter:
 
