@@ -72,9 +72,39 @@ De vorm bepaalt ook het online zetten. Eén pagina hoeft misschien niet online: 
 Smartschool, Teams of Canvas volstaat vaak, en een voorbeeld is gewoon een dubbelklik. GitHub Pages
 is dan een optie voor wie een publiek adres wil. Voor Quarto is het GitHub Pages zoals hieronder.
 
+**Het interview: hoogstens twee rondes**
+
+0. **Eerst lezen, dan vragen.** Claude leest het meegegeven materiaal, zodat elke vraag een aanrader
+   op basis van de bron heeft. Zonder materiaal: "Wat heb je al? Sleep het erbij."
+1. **Ronde 1, de vorm** (één scherm): wat wil je maken (cursus, één pagina, boek); hoe wil je later
+   bijwerken (enkel de opties die bij de bron passen); waar moet het komen (online, of bij één pagina
+   als bestand in je leerplatform), met meteen de melding dat online publiek is.
+2. **Ronde 2, het plan en de stijl**: het plan in gewone taal met de inhoudelijke vragen die enkel de
+   collega kan beantwoorden, en de stijl met een paar schermafbeeldingen om uit te kiezen. Bij een
+   eenvoudige bron is dat kort: "Zo ziet het plan eruit, akkoord?"
+3. **Maken: eerst één hoofdstuk** tonen, pas na akkoord de rest en de pdf.
+4. **Online zetten is een aparte fase**, met een eigen aankondiging ("de eerste keer duurt het een
+   kwartier: jij maakt een account, ik installeer een programma, jij klikt op twee knoppen"). Wie
+   vastloopt bij GitHub, heeft toch al een site op de eigen computer en een pdf. Het mag een andere
+   dag zijn: "zet mijn website online" is een eigen startvraag.
+
+Niet gevraagd: techniek, mapnaam, bestandsnamen. De map is `Documenten/Websites/<naam>`, zoals
+Filmpjes, Tekeningen en Nalezen; synchroniseert OneDrive die, dan stelt de skill een andere plek voor.
+
+**Het adres komt pas op het einde**, bij het online zetten: `gebruikersnaam.github.io/projectnaam`.
+Claude stelt een projectnaam voor op basis van de titel, en zegt dat hernoemen later het adres
+verandert.
+
+- **De GitHub-gebruikersnaam staat in elk adres.** Bij het begeleiden van het account aanmaken zegt
+  de skill dat vooraf, met de raad om een nette naam te kiezen (je naam, of de naam van je vak of
+  school), geen `jan1987`.
+- **Een eigen domein** (zoals ziescherp.be) is een tip op het einde, geen stap. Een domeinnaam staat
+  los van waar de pagina's staan: je koopt ze bij een registrar zoals one.com en koppelt ze aan je
+  GitHub-site. Dat kan perfect later, als de cursus al goed draait. Kost wel een paar euro per jaar.
+
 **Online zetten: GitHub Pages, zonder git**
 
-1. Eén keer, de gebruiker: een GitHub-account maken in de browser.
+1. Eén keer, de gebruiker: een GitHub-account maken in de browser, met een nette gebruikersnaam.
 2. Eén keer, Claude: **GitHub Desktop** installeren (aangekondigd) en het project klaarzetten in
    `Documenten/<cursusnaam>`, met de site in `docs/`.
 3. Eén keer, de gebruiker: in GitHub Desktop **Publish repository** (vinkje "privé" uit), en in de
@@ -127,8 +157,6 @@ Geen GitHub Actions, geen aparte branch: dezelfde opbouw als deze repo.
   zeggen, en vragen of oplossingen er wel in mogen.
 - Quarto bestaat ook als zip zonder installatie: proberen als eerste keuze of als uitweg op een
   laptop waar je niets mag installeren.
-- Een eigen domeinnaam (zoals ziescherp.be): kan, maar kost geld en vraagt instellingen bij de
-  registrar. Voor later, nu enkel vermelden dat het kan.
 
 **Nog te beslissen** (met een voorstel)
 
