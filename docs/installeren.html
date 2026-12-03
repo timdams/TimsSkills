@@ -39,7 +39,8 @@
         <summary>Staat Voeg marketplace toe niet in het menu?</summary>
         <p>Werk eerst de Claude-app bij naar de laatste versie en kijk opnieuw. Is je app in het Engels,
           dan heet de keuze <strong>Add marketplace</strong>.</p>
-        <p>Staat ze er nog altijd niet, installeer dan via een omweg: klik op <strong>+ Nieuw</strong>,
+        <p>Staat ze er nog altijd niet, <a href="#zip">installeer dan met een zip-bestand</a>.
+          Lukt ook dat niet, dan is er nog een omweg: klik op <strong>+ Nieuw</strong>,
           kies een map, en plak deze twee regels na elkaar in het chatvenster. Druk na elke regel op Enter.</p>
         <div class="cmd"><code>/plugin marketplace add timdams/TimsSkills</code><button type="button" data-copy>Kopieer</button></div>
         <div class="cmd"><code>/plugin install tims-skills@timsskills</code><button type="button" data-copy>Kopieer</button></div>
@@ -67,6 +68,35 @@
   <p class="note">Klaar als je deze melding ziet: <strong>Tims skills is toegevoegd en klaar voor gebruik.</strong></p>
 </section>
 
+<section id="zip">
+  <h2>Lukt het zo niet? Installeer met een zip-bestand</h2>
+  <p>Bij sommige mensen ontbreekt een keuze of loopt een stap hierboven vast. Dan kan het ook zo:
+    je downloadt alle skills in één bestand en laadt dat op in de Claude-app.</p>
+  <ol class="install">
+    <li>Download het bestand. Het komt in je map <strong>Downloads</strong> en heet
+      <strong>tims-skills.zip</strong>. Laat het zoals het is: niet openen of uitpakken.
+      <br><a class="download" href="https://github.com/timdams/TimsSkills/releases/download/laatste/tims-skills.zip">Download tims-skills.zip</a>
+      <details class="faq">
+        <summary>Op een Mac zie ik een map in plaats van een zip-bestand</summary>
+        <p>Dan pakte Safari het bestand al uit. Gooi die map weg en download opnieuw met Chrome of Edge.
+          Of zet het in Safari uit: <strong>Safari</strong> → <strong>Instellingen</strong> →
+          <strong>Algemeen</strong>, en vink <strong>Open 'veilige' bestanden na downloaden</strong> uit.</p>
+      </details></li>
+    <li>Open de Claude-app, klik bovenaan op het icoontje <strong>Code</strong> en daarna links op
+      <strong>Plug-ins</strong>.</li>
+    <li>Klik rechtsboven op <strong>Voeg toe</strong> en kies <strong>Upload plug-in</strong>.
+      <img class="shot" src="img/upload-plugin-menu.png" width="270" height="217"
+        alt="Het menu onder Voeg toe, met bovenaan de keuze Upload plug-in."></li>
+    <li>Sleep <strong>tims-skills.zip</strong> uit je map Downloads naar het grijze vak. Of klik op het
+      vak en zoek het bestand op. Klik daarna op <strong>Upload</strong>.
+      <img class="shot" src="img/upload-plugin.png" width="995" height="480"
+        alt="Venster Upload een plug-in met een grijs vak om het bestand in te slepen, en onderaan de knop Upload."></li>
+  </ol>
+  <p>De melding dat Anthropic geen controle heeft over wat een plug-in doet, klopt: de skills mogen
+    programma's op je computer starten, zo maakt Claude bijvoorbeeld je filmpje. Daarna staat
+    <strong>Tims skills</strong> bij je plug-ins en ga je verder met <a href="#aan-de-slag">Aan de slag</a>.</p>
+</section>
+
 <section id="aan-de-slag">
   <h2>Aan de slag</h2>
   <ol class="install">
@@ -89,13 +119,17 @@
         alt="Menu onder de drie puntjes met Controleer op updates en Verwijder."></li>
   </ol>
   <p>Kies niet <strong>Verwijder</strong>: dan verdwijnen de skills van je computer.</p>
+  <p>Installeerde je met het <a href="#zip">zip-bestand</a>, dan staat timsskills niet bij je
+    marketplaces. Download dan de nieuwe <strong>tims-skills.zip</strong> en upload ze opnieuw zoals de
+    eerste keer.</p>
 </section>
 
 <section id="hulp">
   <h2>Lukt het niet?</h2>
   <details class="faq">
     <summary>Ik zie geen Voeg marketplace toe</summary>
-    <p>Zie het uitklapblok bij <a href="#stap3">stap 3</a>.</p>
+    <p>Werk de Claude-app bij en kijk opnieuw. Helpt dat niet, <a href="#zip">installeer dan met het
+      zip-bestand</a>.</p>
   </details>
   <details class="faq">
     <summary>Ik vind het icoontje Code niet</summary>

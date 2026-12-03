@@ -95,5 +95,11 @@ Die kopieën blijven letterlijk, zodat ze gelijk te zetten zijn:
 3. Commit en push. Collega's halen de update binnen via Plug-ins → Voeg toe → Beheer marketplaces →
    timsskills → Controleer op updates (zie de pagina).
 
+Bij elke push die `plugins/tims-skills/` raakt, bouwt de GitHub Action `.github/workflows/plugin-zip.yml`
+de plug-in als zip en zet ze op de release `laatste`. Die vaste link
+(`releases/download/laatste/tims-skills.zip`) staat op de pagina en in de README voor wie installeert via
+Plug-ins → Voeg toe → Upload plug-in. Wie zo installeerde, haalt een update binnen door de nieuwe zip
+opnieuw op te laden.
+
 Schermafbeeldingen voor `docs/img/` knip je bij tot enkel de knop of het venster in kwestie: geen
 sessienamen, eigen plug-ins of verwijzingen naar privérepo's.

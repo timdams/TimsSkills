@@ -114,8 +114,17 @@ Stappen (met schermafbeeldingen op [de webpagina](https://timdams.github.io/Tims
 Klaar als je ziet: *Tims skills is toegevoegd en klaar voor gebruik.* Klik dan op **+ Nieuw**, kies
 een map om in te werken (bijvoorbeeld Documenten) en vraag gewoon "maak een filmpje van ...".
 
+**Lukt het zo niet?** Installeer dan met een zip-bestand:
+
+1. Download [tims-skills.zip](https://github.com/timdams/TimsSkills/releases/download/laatste/tims-skills.zip).
+   Laat het ingepakt.
+2. Klik in de Claude-app op **Code** en dan op **Plug-ins**.
+3. Klik rechtsboven op **Voeg toe** en kies **Upload plug-in**.
+4. Sleep het bestand in het grijze vak en klik op **Upload**.
+
 **Updates** binnenhalen: **Plug-ins** → **Voeg toe** → **Beheer marketplaces**, dan bij **timsskills**
-op **⋯** → **Controleer op updates**.
+op **⋯** → **Controleer op updates**. Installeerde je met de zip, download dan de nieuwe zip en upload
+ze opnieuw.
 
 ## Goed om te weten
 

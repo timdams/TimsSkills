@@ -1,0 +1,31 @@
+# Bouwt de plug-in als zip voor wie installeert via Plug-ins > Voeg toe > Upload plug-in,
+# en zet ze op een vaste downloadlink:
+# https://github.com/timdams/TimsSkills/releases/download/laatste/tims-skills.zip
+name: Plug-in als zip
+
+on:
+  push:
+    branches: [main]
+    paths: ['plugins/tims-skills/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip bouwen
+        run: git archive --format=zip -o tims-skills.zip HEAD:plugins/tims-skills
+      - name: Op de release zetten
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          versie=$(jq -r .version plugins/tims-skills/.claude-plugin/plugin.json)
+          if ! gh release view laatste >/dev/null 2>&1; then
+            gh release create laatste --title "Tims skills (zip)" --notes "Wordt automatisch bijgewerkt."
+          fi
+          gh release edit laatste --title "Tims skills $versie (zip)"
+          gh release upload laatste tims-skills.zip --clobber
