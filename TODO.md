@@ -13,6 +13,9 @@ Ideeën voor nieuwe skills, voor collega's zonder IT-achtergrond.
 
 ## Een cursuswebsite maken: `online-cursus-bouwen`
 
+> **Volgende keer hier verder.** Het ontwerp hieronder is besproken (3 december 2026). Nog open:
+> zie "Nog te bepalen" onderaan dit stuk. Daarna de SKILL.md schrijven.
+
 De vraag die het vaakst komt: "Hoe heb je ziescherp.be gemaakt? Kan ik dat ook?" Het advies: alles
 in markdown, van daaruit kan je naar eender waar; meestal Quarto met GitHub Pages.
 
