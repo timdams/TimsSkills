@@ -67,13 +67,13 @@ Je hebt nodig:
 - een beetje geduld de eerste keer: Claude installeert dan een paar gratis programma's om filmpjes en
   tekeningen te maken. Dat gebeurt één keer.
 
-Stappen (met schermafbeeldingen op [de webpagina](https://timdams.github.io/TimsSkills/#installeren)):
+Stappen (met schermafbeeldingen op [de webpagina](https://timdams.github.io/TimsSkills/installeren.html)):
 
 1. Open de Claude-app en klik bovenaan op het icoontje **Code** (twee schuine haakjes).
 2. Klik links op **Plug-ins**.
 3. Klik rechtsboven op **Voeg toe** en kies **Voeg marketplace toe** (in het Engels: **Add
    marketplace**). Staat die keuze er niet, werk dan eerst de app bij. Helpt dat niet, kijk dan bij
-   stap 3 op [de webpagina](https://timdams.github.io/TimsSkills/#installeren) voor een omweg.
+   stap 3 op [de webpagina](https://timdams.github.io/TimsSkills/installeren.html#stap3) voor een omweg.
 4. Kies **Voeg toe vanuit een repository**.
 5. Vul bij URL `timdams/TimsSkills` in en klik op **Synchroniseer**.
 6. Klik bij **Tims skills** op **Voeg toe aan deze computer**, en daarna op **Ga verder**.

@@ -5,108 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tims skills voor Claude</title>
 <meta name="description" content="Skills voor Claude voor collega's zonder IT-achtergrond. Jij zegt wat je wil maken, Claude regelt de techniek.">
-<style>
-  :root {
-    --bg: #faf8f5;
-    --surface: #ffffff;
-    --text: #1f1d1a;
-    --muted: #5f5a52;
-    --line: #e6e1d8;
-    --accent: #c4402f;
-    --accent-soft: #fbeae6;
-    --code-bg: #f2efe9;
-    --radius: 14px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1a1917;
-      --surface: #242220;
-      --text: #f1ede6;
-      --muted: #b3ab9f;
-      --line: #3a3733;
-      --accent: #ef7a68;
-      --accent-soft: #3a2622;
-      --code-bg: #2e2b28;
-    }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
-  a { color: var(--accent); }
-  header { padding: 56px 0 32px; }
-  header h1 { font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.15; margin: 0 0 12px; }
-  header p.lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 24px; max-width: 40em; }
-  .byline { font-size: .95rem; color: var(--muted); }
-  nav.jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-  nav.jump a, .button {
-    display: inline-block; padding: 10px 18px; border-radius: 999px;
-    text-decoration: none; font-weight: 600; border: 2px solid var(--accent);
-  }
-  nav.jump a.primary { background: var(--accent); color: #fff; }
-  nav.jump a:not(.primary) { color: var(--accent); }
-  section { padding: 32px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: 1.6rem; margin: 0 0 16px; }
-  h3 { font-size: 1.25rem; margin: 0 0 8px; }
-  .steps3 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-  .step3 { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
-  .step3 .nr {
-    display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
-    background: var(--accent-soft); color: var(--accent); font-weight: 700; margin-bottom: 8px;
-  }
-  .step3 p { margin: 0; color: var(--muted); }
-  .card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 24px; margin-bottom: 20px; scroll-margin-top: 16px;
-  }
-  .card .tag { font-size: .85rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
-  .card ul { padding-left: 1.2em; }
-  .card .need { font-size: .95rem; color: var(--muted); }
-  blockquote {
-    margin: 12px 0; padding: 12px 16px; background: var(--code-bg);
-    border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0;
-  }
-  .card.soon { border-style: dashed; background: transparent; }
-  .stijlen { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 8px 0 12px; }
-  .stijlen figure { margin: 0; }
-  .stijlen img.shot { margin: 0 0 6px; }
-  .stijlen figcaption { font-size: .92rem; color: var(--muted); }
-  ol.install { counter-reset: s; list-style: none; padding: 0; margin: 0; }
-  ol.install > li {
-    counter-increment: s; position: relative; padding: 0 0 22px 52px;
-  }
-  ol.install > li::before {
-    content: counter(s); position: absolute; left: 0; top: -2px; width: 36px; height: 36px;
-    border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700;
-    display: grid; place-items: center;
-  }
-  .cmd {
-    display: flex; align-items: stretch; gap: 0; margin: 8px 0 0;
-    border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--code-bg);
-  }
-  .cmd code {
-    flex: 1; padding: 12px 14px; font: 15px/1.4 ui-monospace, Consolas, "Cascadia Mono", monospace;
-    overflow-x: auto; white-space: nowrap;
-  }
-  .cmd button {
-    border: 0; border-left: 1px solid var(--line); background: var(--surface); color: var(--text);
-    font: inherit; font-size: .9rem; font-weight: 600; padding: 0 16px; cursor: pointer; min-width: 92px;
-  }
-  .cmd button:hover { background: var(--accent-soft); }
-  .cmd button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  img.shot { display: block; max-width: 100%; height: auto; margin: 10px 0 0; cursor: zoom-in; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
-  .note { background: var(--accent-soft); border-radius: var(--radius); padding: 16px 20px; }
-  details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; }
-  summary { cursor: pointer; font-weight: 600; }
-  details p { margin: 10px 0 0; }
-  ol.install details { margin: 12px 0 0; }
-  footer { padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
@@ -117,7 +16,7 @@
     Claude stelt een paar vragen en regelt de rest. Moet er iets geïnstalleerd worden, dan zegt Claude
     vooraf wat er gebeurt en waar je moet klikken.</p>
   <nav class="jump">
-    <a class="primary" href="#installeren">Installeren</a>
+    <a class="primary" href="installeren.html">Installeren</a>
     <a href="#skills">Wat zit erin</a>
   </nav>
   <p class="byline">Tim Dams, lector AP Hogeschool Antwerpen</p>
@@ -127,7 +26,8 @@
   <h2>Zo werkt het</h2>
   <div class="steps3">
     <div class="step3"><span class="nr">1</span><h3>Eén keer installeren</h3>
-      <p>Een paar klikken in de Claude-app. Vijf minuten, en daarna nooit meer.</p></div>
+      <p>Een paar klikken in de Claude-app. Vijf minuten, en daarna nooit meer.
+        <a href="installeren.html">Zo doe je het.</a></p></div>
     <div class="step3"><span class="nr">2</span><h3>Vragen in gewone taal</h3>
       <p>"Maak een filmpje van hoofdstuk 3." Je hoeft geen skill te kiezen: Claude herkent zelf wat je bedoelt.</p></div>
     <div class="step3"><span class="nr">3</span><h3>Jij beslist, Claude werkt</h3>
@@ -137,12 +37,23 @@
 
 <section id="skills">
   <h2>Wat zit erin</h2>
+  <div class="tegels">
 
-  <article class="card" id="filmpje-maken">
-    <div class="tag">Video</div>
-    <h3>Filmpje maken</h3>
-    <p>Maak van je eigen lesmateriaal een kort filmpje. Een hoofdstuk uit je cursus, een paar slides,
-      een pdf of gewoon een stuk tekst volstaat.</p>
+  <details class="card" id="filmpje-maken">
+    <summary>
+      <span class="tag">Video</span>
+      <h3>Filmpje maken</h3>
+      <p class="teaser">Maak van je eigen lesmateriaal een kort filmpje. Een hoofdstuk uit je cursus, een
+        paar slides, een pdf of gewoon een stuk tekst volstaat.</p>
+      <span class="meer" aria-hidden="true"></span>
+    </summary>
+    <div class="inhoud met-video">
+    <figure class="promo">
+      <video class="promo" src="video/promo.mp4" poster="video/promo-poster.jpg" controls playsinline preload="none"
+        width="720" height="1280" aria-label="Promoclip van 33 seconden over wat deze skills kunnen"></video>
+      <figcaption>Dit filmpje is zelf met deze skills gemaakt.</figcaption>
+    </figure>
+    <div>
     <ul>
       <li><strong>Kennisclip</strong>: liggend, 1 tot 3 minuten, legt één onderwerp uit. Voor Canvas of de beamer.</li>
       <li><strong>Promo of reel</strong>: staand, hoogstens een minuut, voor Instagram of een story.</li>
@@ -158,14 +69,21 @@
     <p class="need"><strong>Wat je nodig hebt:</strong> de eerste keer wat geduld. Claude installeert dan
       een paar gratis programma's om filmpjes te maken. Je filmpjes komen in de map
       <strong>Documenten/Filmpjes</strong>.</p>
-  </article>
+    </div>
+    </div>
+  </details>
 
-  <article class="card" id="tekening-maken">
-    <div class="tag">Beeld</div>
-    <h3>Tekening maken</h3>
-    <p>Een schema, een stappenplan in beeld, een overzichtsplaat of een poster, voor je slides, je
-      cursus of Canvas. Je vertrekt van een stuk tekst, een slide, of gewoon een foto van wat je op
-      papier of op het bord gekrabbeld hebt.</p>
+  <details class="card" id="tekening-maken">
+    <summary>
+      <span class="tag">Beeld</span>
+      <h3>Tekening maken</h3>
+      <p class="teaser">Een schema, een stappenplan in beeld, een overzichtsplaat of een poster, voor je
+        slides, je cursus of Canvas.</p>
+      <span class="meer" aria-hidden="true"></span>
+    </summary>
+    <div class="inhoud">
+    <p>Je vertrekt van een stuk tekst, een slide, of gewoon een foto van wat je op papier of op het bord
+      gekrabbeld hebt.</p>
     <p>Jij kiest hoe het getekend wordt. Hieronder telkens dezelfde tekening:</p>
     <div class="stijlen">
       <figure><img class="shot" src="img/tekening-schets.png" width="1200" height="560" loading="lazy"
@@ -192,103 +110,13 @@
     <p class="need"><strong>Wat je nodig hebt:</strong> de eerste keer installeert Claude één gratis
       programma om te tekenen. Je tekeningen komen in de map <strong>Documenten/Tekeningen</strong>,
       met een korte beschrijving (alt-tekst) die je in PowerPoint of Canvas kan plakken.</p>
-  </article>
-
-  <article class="card soon">
-    <h3>Binnenkort meer</h3>
-    <p>Er komen nog skills bij. Ze verschijnen vanzelf bij jou zodra je
-      <a href="#updates">updates binnenhaalt</a>. Heb je zelf een idee? <a href="#vragen">Laat het me weten</a>.</p>
-  </article>
-</section>
-
-<section id="installeren">
-  <h2>Installeren</h2>
-  <p>Je hebt nodig:</p>
-  <ul>
-    <li>de <strong>Claude-desktop-app</strong> voor Windows of Mac
-      (<a href="https://claude.ai/download">hier te downloaden</a>);</li>
-    <li>een <strong>betalend abonnement</strong> op Claude (Pro of hoger).</li>
-  </ul>
-  <p>Je installeert één keer alle skills tegelijk. Daarna kies je nooit zelf een skill: je vraagt
-    gewoon wat je wil.</p>
-
-  <ol class="install">
-    <li>Open de Claude-app en klik bovenaan op het icoontje <strong>Code</strong> (twee schuine haakjes,
-      rechts naast het ballonnetje). Links verschijnt een lijst.
-      <img class="shot" src="img/zijbalk.png" width="275" height="218"
-        alt="Bovenaan het icoontje Code, met eronder de lijst Nieuw, Zoek, Artefacten, Plug-ins en Meer."></li>
-    <li>Klik in die lijst op <strong>Plug-ins</strong>.</li>
-    <li>Klik rechtsboven op <strong>Voeg toe</strong> en kies <strong>Voeg marketplace toe</strong>.
-      <img class="shot" src="img/voeg-toe-menu.png" width="266" height="220"
-        alt="Het menu onder Voeg toe, met de keuze Voeg marketplace toe.">
-      <details>
-        <summary>Staat Voeg marketplace toe niet in het menu?</summary>
-        <p>Werk eerst de Claude-app bij naar de laatste versie en kijk opnieuw. Is je app in het Engels,
-          dan heet de keuze <strong>Add marketplace</strong>.</p>
-        <p>Staat ze er nog altijd niet, installeer dan via een omweg: klik op <strong>+ Nieuw</strong>,
-          kies een map, en plak deze twee regels na elkaar in het chatvenster. Druk na elke regel op Enter.</p>
-        <div class="cmd"><code>/plugin marketplace add timdams/TimsSkills</code><button type="button" data-copy>Kopieer</button></div>
-        <div class="cmd"><code>/plugin install tims-skills@timsskills</code><button type="button" data-copy>Kopieer</button></div>
-        <p>Sluit daarna de Claude-app helemaal af en open ze opnieuw. De stappen hieronder mag je dan overslaan.</p>
-        <p>Zegt Claude dat dit niet mag van je organisatie, dan gebruik je een Claude-account van je werk
-          waarop de beheerder dit heeft uitgeschakeld. Vraag die beheerder dan om de marketplace
-          <strong>timdams/TimsSkills</strong> toe te laten.</p>
-      </details></li>
-    <li>Kies <strong>Voeg toe vanuit een repository</strong>.
-      <img class="shot" src="img/vanuit-repository.png" width="540" height="299"
-        alt="Venster Voeg marketplace toe met twee keuzes; de tweede is Voeg toe vanuit een repository."></li>
-    <li>Vul bij <strong>URL</strong> dit in (klik op <strong>Kopieer</strong> en plak het):
-      <div class="cmd"><code>timdams/TimsSkills</code><button type="button" data-copy>Kopieer</button></div>
-      Klik daarna op <strong>Synchroniseer</strong>.
-      <img class="shot" src="img/marketplace-invullen.png" width="528" height="332"
-        alt="Het veld URL met timdams/TimsSkills ingevuld en de knop Synchroniseer."></li>
-    <li>Je ziet nu <strong>Tims skills</strong>. Klik op <strong>Voeg toe aan deze computer</strong>.
-      <img class="shot" src="img/tims-skills-toevoegen.png" width="1000" height="110"
-        alt="Tims skills door Tim Dams, met rechts de knop Voeg toe aan deze computer."></li>
-    <li>Claude waarschuwt dat de skills programma's op je computer mogen starten. Dat klopt: zo maakt
-      Claude bijvoorbeeld je filmpje. Klik op <strong>Ga verder</strong>.
-      <img class="shot" src="img/waarschuwing.png" width="538" height="245"
-        alt="Waarschuwing dat de plug-in code kan uitvoeren, met de knoppen Annuleer en Ga verder."></li>
-  </ol>
-  <p class="note">Klaar als je deze melding ziet: <strong>Tims skills is toegevoegd en klaar voor gebruik.</strong></p>
-
-  <h3 style="margin-top:28px">Aan de slag</h3>
-  <ol class="install">
-    <li>Klik links bovenaan op <strong>+ Nieuw</strong>.</li>
-    <li>Klik op <strong>Kies een map om in te werken</strong> en kies bijvoorbeeld je map <strong>Documenten</strong>.
-      Daar komt wat Claude voor je maakt.
-      <img class="shot" src="img/kies-map.png" width="322" height="36" alt="De knop Kies een map om in te werken."></li>
-    <li>Typ onderaan wat je wil, bijvoorbeeld "maak een filmpje van ..." of "teken een schema van ...", en druk op Enter. Claude neemt het over.</li>
-  </ol>
-
-  <h3 id="updates" style="margin-top:28px">Updates binnenhalen</h3>
-  <p>Komt er een nieuwe skill bij of is er iets verbeterd, dan haal je dat zo binnen:</p>
-  <ol class="install">
-    <li>Klik op het icoontje <strong>Code</strong> en dan op <strong>Plug-ins</strong>.</li>
-    <li>Klik rechtsboven op <strong>Voeg toe</strong> en kies <strong>Beheer marketplaces</strong>.</li>
-    <li>Klik bij <strong>timsskills</strong> op de drie puntjes <strong>⋯</strong> en kies <strong>Controleer op updates</strong>.
-      <img class="shot" src="img/controleer-updates.png" width="250" height="110"
-        alt="Menu onder de drie puntjes met Controleer op updates en Verwijder."></li>
-  </ol>
-  <p>Kies niet <strong>Verwijder</strong>: dan verdwijnen de skills van je computer.</p>
-
-  <h3 style="margin-top:28px">Lukt het niet?</h3>
-  <details>
-    <summary>Ik zie geen Voeg marketplace toe</summary>
-    <p>Zie het uitklapblok bij <a href="#installeren">stap 3</a>.</p>
+    </div>
   </details>
-  <details>
-    <summary>Ik vind het icoontje Code niet</summary>
-    <p>Het zit bovenaan in de Claude-app: twee schuine haakjes met een streep ertussen, zoals in
-      <a href="#installeren">stap 1</a>. Zie je het niet, werk de Claude-app dan bij naar de laatste versie, of download ze opnieuw. Met een gratis account
-      is het tabblad er niet: daarvoor heb je een betalend abonnement nodig.</p>
-  </details>
-  <details>
-    <summary>Ik werk op een laptop van mijn werk en mag niets installeren</summary>
-    <p>De skills zelf installeren lukt altijd. Heeft een skill een extra programma nodig, dan probeert
-      Claude het eerst zonder installatie. Lukt dat niet, dan krijg je de exacte namen van de
-      programma's om aan je IT-dienst te vragen.</p>
-  </details>
+
+  </div>
+  <p class="soon">Er komen nog skills bij. Ze verschijnen vanzelf bij jou zodra je
+    <a href="installeren.html#updates">updates binnenhaalt</a>. Heb je zelf een idee?
+    <a href="#vragen">Laat het me weten</a>.</p>
 </section>
 
 <section>
@@ -315,28 +143,6 @@
 </footer>
 
 </div>
-<script>
-  document.querySelectorAll('img.shot').forEach(function (img) {
-    img.title = 'Tik of klik om groter te bekijken';
-    img.addEventListener('click', function () { window.open(img.src, '_blank'); });
-  });
-  document.querySelectorAll('[data-copy]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var text = btn.previousElementSibling.textContent;
-      var done = function () {
-        btn.textContent = 'Gekopieerd';
-        setTimeout(function () { btn.textContent = 'Kopieer'; }, 2000);
-      };
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(done);
-      } else {
-        var ta = document.createElement('textarea');
-        ta.value = text; document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); done(); } catch (e) {}
-        document.body.removeChild(ta);
-      }
-    });
-  });
-</script>
+<script src="site.js"></script>
 </body>
 </html>

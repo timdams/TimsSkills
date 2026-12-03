@@ -14,6 +14,10 @@ plugins/tims-skills/              de plugin met alle skills
   skills/<naam>/SKILL.md
 scripts/                          onderhoud (bv. motoren gelijkzetten met myskills)
 docs/index.html                   de webpagina voor collega's (GitHub Pages, uit de map docs/ op main)
+docs/installeren.html             installeren, aan de slag, updates en hulp (eigen pagina)
+docs/style.css, docs/site.js      gedeelde opmaak en knoppen van beide pagina's
+docs/video/                       de promoclip (promo.mp4 + poster) in de tegel van filmpje-maken
+promo/                            het Remotion-project van die promoclip
 ```
 
 De skills zijn in het Nederlands, net als wat ze tegen de gebruiker zeggen.
@@ -53,9 +57,18 @@ die die collega niet kan beantwoorden, en elk venster dat niet aangekondigd is, 
   gedachtestreepjes, geen jargon.
 - De README is de voorpagina voor collega's en is geschreven in Tims stem (lector). Elke nieuwe skill
   krijgt er een stukje: wat ze doet, een voorbeeldvraag, wat je nodig hebt.
-- Dat stukje komt ook als kaartje (`<article class="card" id="<skillnaam>">`) in `docs/index.html`,
-  de pagina waar collega's naartoe gestuurd worden. README en pagina zeggen hetzelfde; verandert de
-  installatie, pas dan beide aan. Een kaartje is rechtstreeks te delen via `#<skillnaam>`.
+- Dat stukje komt ook als tegel (`<details class="card" id="<skillnaam>">`) in `docs/index.html`,
+  de pagina waar collega's naartoe gestuurd worden: in de `summary` het label, de titel en één
+  zin; de rest in `.inhoud`. Een tegel is rechtstreeks te delen via `#<skillnaam>` en gaat dan open.
+  De installatie staat op `docs/installeren.html`. README en pagina's zeggen hetzelfde; verandert
+  de installatie, pas dan beide aan.
+- **De promoclip bijwerken.** In de tegel van `filmpje-maken` staat een promoclip die met de skills
+  zelf gemaakt is en toont wat ze kunnen. Komt er een nieuwe skill bij (of verandert wat een skill
+  kan), maak de clip dan opnieuw met die skill erin. Het project staat in `promo/`: voeg een scène
+  toe in `src/reels/promo/` (tijden in `tijdlijn.ts`, hoogstens 60 s), maak het muziekje opnieuw op
+  de nieuwe lengte (`node scripts/muziek.mjs <seconden> public/muziek.wav`), render met
+  `npx remotion render Promo out/promo.mp4` en zet een verkleinde versie (720x1280) met poster in
+  `docs/video/`. Pas de duur in het `aria-label` van de video aan.
 
 ## Wat hier niet in hoort
 
