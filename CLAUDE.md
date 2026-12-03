@@ -42,8 +42,10 @@ Claude regelt de techniek. Elke SKILL.md bevat deze houding, in eigen woorden en
    geheel.
 6. **Vaste plek voor resultaten** in de documentenmap, en op het einde altijd het volledige pad.
 7. **Windows en Mac.** Elk commando voor beide, of een manier die op beide werkt.
-8. **Niets publiceren** namens de gebruiker. De skill legt uit hoe het in Canvas, Teams of op Instagram
-   komt; de gebruiker doet het zelf.
+8. **Niets publiceren zonder uitdrukkelijke vraag.** Meestal legt de skill uit hoe het in Canvas,
+   Teams of op Instagram komt, en doet de gebruiker het zelf. Zet een skill zelf iets online (zoals
+   een website), dan enkel als de gebruiker er uitdrukkelijk om vraagt, elke keer opnieuw, na een
+   korte samenvatting van wat er online komt.
 
 Een skill testen: lees ze alsof je een collega bent die vandaag voor het eerst Claude opent. Elke vraag
 die die collega niet kan beantwoorden, en elk venster dat niet aangekondigd is, is een fout.

@@ -125,8 +125,7 @@ woorden komt in wat de collega leest: "ik zet het online", "GitHub maakt de site
 Gevolg: Quarto lokaal is enkel nog voor het voorbeeld. Lukt de installatie niet (laptop zonder
 rechten), dan werkt online zetten toch; het voorbeeld zie je dan pas online.
 
-**Regel 8 aanpassen.** Claude pusht zelf, dus "niets publiceren namens de gebruiker" klopt hier niet
-meer letterlijk. Voorstel voor CLAUDE.md: publiceren enkel op een uitdrukkelijke vraag van de
+**Regel 8** in CLAUDE.md is hiervoor aangepast: publiceren enkel op een uitdrukkelijke vraag van de
 gebruiker, elke keer opnieuw, na een korte samenvatting van wat online komt.
 
 **Alles in de projectmap is publiek, letterlijk.** Niet enkel de site: elk bestand in de map staat
@@ -185,7 +184,7 @@ dat de collega er heel bewust van is:
 
 - Publiceren: Claude regelt git en de workflow, de collega zegt enkel "zet het online".
 - Opmaak: de collega kiest (startstijlen met eigen kleuren, zoals tekening-maken).
-- Naam: `online-cursus-bouwen`. Staat los van het idee hieronder.
+- Naam: `online-cursus-bouwen`.
 - Alles kan op een pagina (oefeningen, filmpjes, figuren, andere skills), maar altijd met de
   boodschap dat alles publiek staat.
 
@@ -197,8 +196,7 @@ dat de collega er heel bewust van is:
 - Op de Mac vraagt git de ontwikkelaarstools van Apple (groot, duurt lang). Nagaan of de GitHub CLI
   alleen volstaat, of een andere weg.
 
-## Een cursus opzetten met AI
+## Op termijn: een cursus schrijven met AI als ondersteuner
 
-De werkwijze uit de workshop "Jij houdt het touw vast" als skill: een contextmap voor je vak, je
-eigen regels vastleggen, en nalezen wat Claude maakt. Daarna een verbeterlijst bijhouden en er
-eventueel een eigen skill van maken. Eerst beslissen hoe dit zich verhoudt tot de workshop zelf.
+De cursus [Cursus schrijven met AI](https://timdams.github.io/websiteCursusAISchrijven/) als skill,
+werknaam `cursus-schrijven-en-ai-als-ondersteuner`. Na online-cursus-bouwen.
