@@ -104,6 +104,7 @@
   details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; }
   summary { cursor: pointer; font-weight: 600; }
   details p { margin: 10px 0 0; }
+  ol.install details { margin: 12px 0 0; }
   footer { padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
 </style>
 </head>
@@ -219,7 +220,20 @@
     <li>Klik in die lijst op <strong>Plug-ins</strong>.</li>
     <li>Klik rechtsboven op <strong>Voeg toe</strong> en kies <strong>Voeg marketplace toe</strong>.
       <img class="shot" src="img/voeg-toe-menu.png" width="266" height="220"
-        alt="Het menu onder Voeg toe, met de keuze Voeg marketplace toe."></li>
+        alt="Het menu onder Voeg toe, met de keuze Voeg marketplace toe.">
+      <details>
+        <summary>Staat Voeg marketplace toe niet in het menu?</summary>
+        <p>Werk eerst de Claude-app bij naar de laatste versie en kijk opnieuw. Is je app in het Engels,
+          dan heet de keuze <strong>Add marketplace</strong>.</p>
+        <p>Staat ze er nog altijd niet, installeer dan via een omweg: klik op <strong>+ Nieuw</strong>,
+          kies een map, en plak deze twee regels na elkaar in het chatvenster. Druk na elke regel op Enter.</p>
+        <div class="cmd"><code>/plugin marketplace add timdams/TimsSkills</code><button type="button" data-copy>Kopieer</button></div>
+        <div class="cmd"><code>/plugin install tims-skills@timsskills</code><button type="button" data-copy>Kopieer</button></div>
+        <p>Sluit daarna de Claude-app helemaal af en open ze opnieuw. De stappen hieronder mag je dan overslaan.</p>
+        <p>Zegt Claude dat dit niet mag van je organisatie, dan gebruik je een Claude-account van je werk
+          waarop de beheerder dit heeft uitgeschakeld. Vraag die beheerder dan om de marketplace
+          <strong>timdams/TimsSkills</strong> toe te laten.</p>
+      </details></li>
     <li>Kies <strong>Voeg toe vanuit een repository</strong>.
       <img class="shot" src="img/vanuit-repository.png" width="540" height="299"
         alt="Venster Voeg marketplace toe met twee keuzes; de tweede is Voeg toe vanuit een repository."></li>
@@ -260,13 +274,8 @@
 
   <h3 style="margin-top:28px">Lukt het niet?</h3>
   <details>
-    <summary>Ik zie geen Plug-ins of geen Voeg marketplace toe</summary>
-    <p>Dan heb je wellicht een oudere versie van de Claude-app. Werk ze bij, of installeer via een
-      omweg: klik op <strong>+ Nieuw</strong>, kies een map, en plak deze twee regels na elkaar in het
-      chatvenster. Druk na elke regel op Enter.</p>
-    <div class="cmd"><code>/plugin marketplace add timdams/TimsSkills</code><button type="button" data-copy>Kopieer</button></div>
-    <div class="cmd"><code>/plugin install tims-skills@timsskills</code><button type="button" data-copy>Kopieer</button></div>
-    <p>Sluit daarna de Claude-app helemaal af en open ze opnieuw.</p>
+    <summary>Ik zie geen Voeg marketplace toe</summary>
+    <p>Zie het uitklapblok bij <a href="#installeren">stap 3</a>.</p>
   </details>
   <details>
     <summary>Ik vind het icoontje Code niet</summary>
